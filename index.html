@@ -12,7 +12,7 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Stand Fast Devotional</title>
-<meta name="claude:search" content="A daily devotional app with a morning prayer and a night prayer, each paired with a Bible verse and a short reflection, for firefighters, EMS, 911 dispatchers, law enforcement, corrections, military, hospital workers, retirees and their families. Pick who you are praying as and the reflections, prayers, scene and help lines change to match. Verses come in the King James Version or the World English Bible and focus on stress, hopelessness and mental toughness, with a daily reflection, rotating prayers for before and after a hard call, tools for box breathing, read-aloud, a private journal, a check-on list, memorial dates, shareable verse pictures, short Bible study series, a daily at-home step and a shared question for couples, a chaplain's corner, a night gratitude prompt, text size and backup settings, a talking-points section for leaders after hard calls, suicides, line-of-duty deaths and funerals, and a saved list. Looks like a dawn or night sky over a station, like a chaplain's pocket card.">
+<meta name="claude:search" content="A daily devotional app with a morning prayer and a night prayer, each paired with a Bible verse and a short reflection, for firefighters, EMS, 911 dispatchers, law enforcement, corrections, military, hospital workers, retirees and their families. Pick who you are praying as and the reflections, prayers, scene and help lines change to match. Verses come in the King James Version or the World English Bible and focus on stress, hopelessness and mental toughness, with a daily reflection, rotating prayers for before and after a hard call, tools for box breathing, read-aloud, a private journal, a check-on list, memorial dates, shareable verse pictures, short Bible study series, a daily at-home step and a shared question for couples, a chaplain's corner, special days for remembrance weeks and holidays, prayers for ceremonies, a kids' corner, a private wellbeing check-in, a night gratitude prompt, text size and backup settings, a talking-points section for leaders after hard calls, suicides, line-of-duty deaths and funerals, and a saved list. Looks like a dawn or night sky over a station, like a chaplain's pocket card.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;1,7..72,400&display=swap" rel="stylesheet">
 <style>
@@ -192,6 +192,7 @@ body.night .am-only{opacity:0}body:not(.night) .pm-only{opacity:0}
 .toast{min-height:22px;color:var(--soft);font-size:14px;margin-top:8px}
 </style>
 <div class="wrap">
+<article class="card" id="spec" hidden></article>
 <article class="card" aria-live="polite">
   <p id="memB" class="memb" hidden></p>
   <span class="tag" id="tTag"></span>
@@ -282,12 +283,16 @@ dialog.sheet{width:min(640px,100vw);max-width:100vw;max-height:92vh;margin:auto 
 <div class="wrap">
 <div class="tools">
   <button data-tool="reset"><b>Two-minute reset</b><span>Box breathing with a verse</span></button>
+  <button data-tool="checkin"><b>How are you?</b><span>Private two-minute check-in</span></button>
   <button data-tool="share"><b>Share verse</b><span>Make a picture to send</span></button>
   <button data-tool="journal"><b>Journal</b><span>Private, on this phone</span></button>
   <button data-tool="people"><b>Check on</b><span>People to pray for</span></button>
   <button data-tool="memorial"><b>Remember</b><span>Memorial dates</span></button>
   <button data-tool="series"><b>Series</b><span>5 to 7 day studies</span></button>
   <button data-tool="contacts"><b>My contacts</b><span>Peer support, chaplain</span></button>
+  <button data-tool="kids"><b>Kids’ corner</b><span>For children at home</span></button>
+  <button data-tool="specials"><b>Special days</b><span>Weeks of remembrance</span></button>
+  <button data-tool="ceremonies"><b>Ceremonies</b><span>Opening and closing prayers</span></button>
   <button data-tool="help"><b>Get help now</b><span>Crisis lines</span></button>
 </div>
 </div>
@@ -684,6 +689,7 @@ function render(){
   $('tSameP').textContent=R().fam?'Your loved one sees this same verse and question today in Stand Fast. Talk about it together:':'Your spouse or family sees this same verse and question today in Stand Fast. Talk about it together:';
   $('shareFam').textContent=R().fam?'Send to my loved one':'Send to my spouse';
   gratRender();
+  renderSpecial();
 }
 const item=v=>`<li><q>${esc(vt(v))}</q><div class="meta"><span>${esc(v.r)}</span><button data-r="${esc(v.r)}">${saved.includes(v.r)?'Remove':'Save'}</button></div></li>`;
 function renderLib(){
@@ -1000,6 +1006,152 @@ $('shareFam').onclick=async()=>{
 };
 $('fSet').onclick=openSettings;$('fAbout').onclick=openAbout;
 applyZoom();
+
+// ---------- Special days ----------
+const nthSun=(y,m,n)=>{const d=new Date(y,m,1);return new Date(y,m,1+((7-d.getDay())%7)+7*(n-1))};
+const addD=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const SPECIAL=[
+ {id:'telecom',t:'Telecommunicators Week',span:y=>{const s=nthSun(y,3,2);return [s,addD(s,6)]},v:'Isaiah 41:10',
+  x:'This week honors the voices on the other end of the line: the dispatchers who hear people’s worst moments and send help, often without ever learning how it ends. If you dispatch, thank you. If you don’t, thank the people who do.',
+  p:'Lord, bless every dispatcher on a console today. Guard their minds from what they hear, steady their voices, and let them know they are seen.'},
+ {id:'ffmem',t:'National Fallen Firefighters Memorial Weekend',span:y=>{const s=nthSun(y,4,1);return [addD(s,-1),s]},v:'John 15:13',
+  x:'This weekend the nation adds the names of firefighters who died in the line of duty to the National Fallen Firefighters Memorial in Emmitsburg, Maryland. Say their names if you can, and check on the families and crews who still carry the loss.',
+  p:'Lord, receive those who gave everything. Comfort their families, and keep every firefighter on duty today safe.'},
+ {id:'nurses',t:'Nurses Week',span:y=>[new Date(y,4,6),new Date(y,4,12)],v:'Galatians 6:9',
+  x:'Nurses carry patients through the longest nights, and they often carry that weight home. This week, thank the nurses you work beside and the ones who care for your patients after you hand them off.',
+  p:'God, bless every nurse at a bedside today. Renew their strength and their compassion, and give them rest when the shift ends.'},
+ {id:'police',t:'Police Week',span:y=>{const m=new Date(y,4,15),s=addD(m,-m.getDay());return [s,addD(s,6)]},v:'Deuteronomy 31:6',
+  x:'This week honors law enforcement officers who died in the line of duty, with Peace Officers Memorial Day on May 15. Remember the fallen, and stand with the officers still serving and the families who wait for them.',
+  p:'Lord, remember the officers who gave their lives. Protect every officer on patrol today, and bring them home.'},
+ {id:'ems',t:'EMS Week',span:y=>{const s=nthSun(y,4,3);return [s,addD(s,6)]},v:'Isaiah 40:31',
+  x:'This week honors the EMTs and paramedics who bring the emergency room to the curb, the bathroom floor and the side of the highway. Thank your EMS crews.',
+  p:'God, bless every EMS crew today. Steady their hands, protect their backs and their hearts, and bring them home.'},
+ {id:'memday',t:'Memorial Day',span:y=>{const d=new Date(y,4,31),s=addD(d,-((d.getDay()+6)%7));return [s,s]},v:'John 15:13',
+  x:'Today the nation remembers the men and women who died while serving in the military. Many in public safety have worn both uniforms. Remember the fallen, and the families they left behind.',
+  p:'Lord, we remember those who died serving our country. Comfort their families, and bless all who serve.'},
+ {id:'s911',t:'September 11',span:y=>[new Date(y,8,11),new Date(y,8,11)],v:'John 15:13',
+  x:'On September 11, 2001, nearly 3,000 people were killed, including 343 FDNY firefighters and many police officers and other responders who ran toward danger. Many more have died since from illnesses tied to the rescue and recovery. Remember them, and the families still living with that day.',
+  p:'Lord, we remember those who were lost and those who ran in to help. Comfort the families still grieving, and heal those still suffering from that day.'},
+ {id:'vets',t:'Veterans Day',span:y=>[new Date(y,10,11),new Date(y,10,11)],v:'Isaiah 6:8',
+  x:'Today honors everyone who has served in the military. Many in our ranks are veterans. Thank them, and check on the ones who carry more than they show.',
+  p:'God, bless every veteran today. Heal the wounds we can see and the ones we can’t.'},
+ {id:'thanks',t:'Thanksgiving',span:y=>{const d=new Date(y,10,1),s=new Date(y,10,1+((4-d.getDay()+7)%7)+21);return [s,s]},v:'Philippians 4:6–7',
+  x:'Many of you are working today while your families eat without you. Gratitude still counts on shift: for your crew, for a meal at the station, for the people waiting at home.',
+  p:'Lord, thank you for the people I serve with and the family I love. Bless the meal we share, wherever we are, and keep everyone safe today.'},
+ {id:'xmas',t:'Christmas',span:y=>[new Date(y,11,24),new Date(y,11,25)],v:'John 14:27',
+  x:'If you’re on duty this Christmas, you’re keeping watch the way the shepherds did the night Jesus was born (Luke 2:8). Your family’s sacrifice is real, and so is the gift you give your community.',
+  p:'Lord Jesus, thank you for coming to us. Bless everyone working tonight and the families celebrating without them. Give us your peace.'},
+ {id:'newyear',t:'New Year’s',span:y=>[new Date(y,11,31),new Date(y+1,0,1)],v:'Lamentations 3:22–23',
+  x:'A long night and busy calls. Before the year turns, thank God for the ones who made it home this year, and remember those who didn’t.',
+  p:'Lord, thank you for carrying us through this year. Keep everyone safe tonight, and give us fresh mercy for the year ahead.'}
+];
+const specialsOn=d=>{const T=new Date(d.getFullYear(),d.getMonth(),d.getDate());return SPECIAL.filter(s=>[T.getFullYear()-1,T.getFullYear()].some(y=>{const [a,b]=s.span(y);return T>=a&&T<=b}))};
+const nextSpan=s=>{const T=t0();for(const y of [T.getFullYear()-1,T.getFullYear(),T.getFullYear()+1]){const [a,b]=s.span(y);if(b>=T)return [a,b]}};
+const fmtSpan=([a,b])=>{const o={month:'short',day:'numeric'};return a.getTime()===b.getTime()?a.toLocaleDateString(undefined,o):a.toLocaleDateString(undefined,o)+' – '+b.toLocaleDateString(undefined,o)};
+const specHTML=s=>{const vv=vByRef(s.v);return `<h3 style="font-size:clamp(24px,5vw,30px);margin:10px 0 8px">${esc(s.t)}</h3><p style="margin:0 0 10px">${esc(s.x)}</p><p style="font:400 18px/1.5 Literata,Georgia,serif;margin:0">“${esc(vt(vv))}”</p><p class="ref">${esc(s.v)} · ${ver.toUpperCase()}</p><p class="prayer" style="margin:8px 0 0">${esc(s.p)} <span class="amen">Amen.</span></p>`};
+function renderSpecial(){
+  const d=new Date();d.setDate(d.getDate()+off);const L=specialsOn(d),c=$('spec');
+  if(!L.length){c.hidden=true;return}
+  c.hidden=false;c.innerHTML=L.map(s=>`<span class="tag">Special day</span>${specHTML(s)}`).join('<div class="sec"></div>');
+}
+function openSpecials(){
+  const L=SPECIAL.map(s=>({s,sp:nextSpan(s)})).sort((a,b)=>a.sp[0]-b.sp[0]);
+  openSheet('Special days',`<p class="note" style="margin-top:0">These show up on the Today card on their dates. Tap one to read it now.</p><ul class="lst">${L.map(({s,sp},i)=>`<li><div class="top"><b>${esc(s.t)}</b><span class="sm">${esc(fmtSpan(sp))}</span></div><button data-sp="${SPECIAL.indexOf(s)}" style="width:100%;margin-top:8px">Read</button></li>`).join('')}</ul>`);
+  $('shB').onclick=e=>{const b=e.target.closest('button[data-sp]');if(!b)return;const s=SPECIAL[+b.dataset.sp];
+    openSheet(s.t,specHTML(s)+`<div class="row"><button class="grow" id="spBack">All special days</button></div>`);$('shB').onclick=ev=>{if(ev.target.id==='spBack')openSpecials()}};
+}
+
+// ---------- Ceremony prayers ----------
+const CER=[
+ {t:'Academy graduation',o:'Let us pray. Lord, we thank you for this day and for the men and women graduating from (academy name). Thank you for the weeks of sweat, study and sacrifice that brought them here, and for the instructors and families who carried them through it. As they take their oath, give them courage that stays steady, compassion that doesn’t wear out, and integrity when no one is watching. Bless this ceremony and everyone gathered here. Amen.',
+  c:'Lord, go with these new (firefighters, officers, medics or dispatchers) as they leave this place. Keep them safe on every call. Give them good partners and wise leaders. Watch over their families, and bring them home at the end of every shift for many years to come. Amen.'},
+ {t:'Badge pinning',o:'Lord, as this badge is pinned today, we remember that it stands for a promise: to serve, to protect, and to answer when others call for help. Thank you for (name) and for the family standing beside them. Let this badge be worn with honor, humility and courage. Amen.',
+  c:'God, bless (name) and everyone pinned today. When the badge feels heavy, give them strength. When the work is hard, remind them why they said yes. Keep them and their families in your care. Amen.'},
+ {t:'Promotion',o:'Lord, thank you for (name) and the years of service that bring them to this day. Leadership is a trust, not a trophy. Give them wisdom for hard decisions, patience with their people, and the courage to do what is right when it costs something. Amen.',
+  c:'God, bless (name) in this new role. Let the people who follow them be safer and stronger because of how they lead. Watch over their family through the added weight this role will bring. Amen.'},
+ {t:'Retirement',o:'Lord, we give thanks today for (name) and (number) years of faithful service. Thank you for every call answered, every life touched, and every person they trained and protected. Thank you for the family who shared them with this community. Amen.',
+  c:'God, bless (name) in this next chapter. Give them rest, health and purpose. Where old memories still weigh on them, give them peace. Let the good they did keep bearing fruit in the people they leave behind, and keep them close to the family they served beside. Amen.'},
+ {t:'Memorial service',o:'Let us pray. God of all comfort, we gather with heavy hearts to remember (name, or those we have lost). We thank you for their lives, their service and the love they gave. Be near to the families who grieve today, and to the brothers and sisters who served beside them. Amen.',
+  c:'Lord, as we leave this place, carry what we cannot. Comfort the families in the long days ahead. Hold together everyone who feels this loss. Help us honor (name) by how we serve and how we care for one another. Grant them rest, and grant us your peace. Amen.'},
+ {t:'Station opening or dedication',o:'Lord, we dedicate this station to you and to the community it will serve. Let it be a place of readiness, safety and brotherhood. Bless everyone who built it and everyone who will live and work within these walls. Amen.',
+  c:'God, watch over every crew that answers from this house. May they leave quickly and return safely. Let this be a home where people are cared for, mentored, and sent out with courage. Amen.'},
+ {t:'New apparatus or unit in service',o:'Lord, we bless this (engine, truck, ambulance or unit) as it goes into service. May it carry help and hope to people on their worst days. Amen.',
+  c:'God, guard every crew that rides on this (engine, truck, ambulance or unit). Keep it safe on the road and dependable on the scene. Bring everyone aboard home after every call. Amen.'}
+];
+function openCeremonies(){
+  let i=0;
+  const draw=()=>{const c=CER[i];
+    $('cerBody').innerHTML=`<h3 style="font-size:20px;color:var(--acc);margin:14px 0 6px">Opening prayer</h3><blockquote style="margin:0;padding:12px 14px;border-left:4px solid var(--acc);background:var(--chip);border-radius:0 12px 12px 0;font:400 17px/1.6 Literata,Georgia,serif">${esc(c.o)}</blockquote>
+    <h3 style="font-size:20px;color:var(--acc);margin:16px 0 6px">Closing prayer</h3><blockquote style="margin:0;padding:12px 14px;border-left:4px solid var(--acc);background:var(--chip);border-radius:0 12px 12px 0;font:400 17px/1.6 Literata,Georgia,serif">${esc(c.c)}</blockquote>`;$('cerMsg').textContent=''};
+  openSheet('Prayers for ceremonies',`<p class="note" style="margin-top:0">Ready to read. Fill in the parts in parentheses. For a public ceremony, check your agency’s guidance on prayers and invocations.</p>
+  <select id="cerSel" aria-label="Choose a ceremony" style="width:100%">${CER.map((c,k)=>`<option value="${k}">${esc(c.t)}</option>`).join('')}</select>
+  <div id="cerBody"></div><div class="row"><button class="grow" id="cerCopy">Copy both prayers</button></div><p class="note" id="cerMsg"></p>`);
+  draw();
+  $('cerSel').onchange=e=>{i=+e.target.value;draw()};
+  $('cerCopy').onclick=async()=>{const c=CER[i];try{await navigator.clipboard.writeText(`${c.t.toUpperCase()}\n\nOPENING PRAYER\n${c.o}\n\nCLOSING PRAYER\n${c.c}`);$('cerMsg').textContent='Copied.'}catch(e){$('cerMsg').textContent='Copy was blocked here. Press and hold the text to copy it.'}};
+}
+
+// ---------- Kids' corner ----------
+const KIDP=[['Mom','your mom','she’s','her'],['Dad','your dad','he’s','him'],['Grandma','your grandma','she’s','her'],['Grandpa','your grandpa','he’s','him'],['my grown-up','your grown-up','they’re','them']];
+const KIDV=['Joshua 1:9','Psalm 46:1','Isaiah 41:10','Psalm 121:7–8','Deuteronomy 31:6','Psalm 4:8','Psalm 3:5'];
+const KIDW=['Dear God, please keep {p} safe today. Help {p} help people, and bring {p} home to me. Amen.',
+ 'God, when I miss {p}, help me remember that you are with both of us. Amen.',
+ 'Dear God, thank you that {p} is brave. Help me be brave too. Amen.',
+ 'God, if {p} sees something sad today, please give {p} a happy heart again. Amen.',
+ 'Dear God, help me be kind and helpful at home while {p} is at work. Amen.',
+ 'God, when I hear a siren, help me pray for the helpers and the people who need help. Amen.',
+ 'Dear God, thank you for my family. Watch over all of us today. Amen.'];
+const KIDB='Dear God, thank you for today. Please watch over {p} tonight, and all the helpers who are working while I sleep. Keep our home safe, and give me sweet dreams. Amen.';
+function openKids(){
+  let k=Math.min(Math.max(+store.get('sf-kid',4)||0,0),4);
+  const big='font:600 22px/1.45 Barlow,sans-serif';
+  const draw=()=>{const [p,yp,pr,po]=KIDP[k],n=dn(),f=s=>s.replaceAll('{p}',p),vv=vByRef(KIDV[mod(n,KIDV.length)]);
+    $('kidBody').innerHTML=`<p style="${big};margin:6px 0 14px">${esc(yp.charAt(0).toUpperCase()+yp.slice(1))} helps people. While ${pr} at work, God is with ${po}, and God is with you too.</p>
+    <h3 style="font-size:22px;color:var(--acc);margin:0 0 6px">A verse for today</h3><p style="font:400 20px/1.5 Literata,Georgia,serif;margin:0">“${esc(vv.t)}”</p><p class="ref">${esc(vv.r)} · WEB</p>
+    <div class="sec"><h3 style="font-size:22px;color:var(--acc);margin:0 0 6px">When ${esc(p)} is at work</h3><p style="${big};margin:0">${esc(f(KIDW[mod(n,KIDW.length)]))}</p></div>
+    <div class="sec"><h3 style="font-size:22px;color:var(--acc);margin:0 0 6px">Bedtime prayer</h3><p style="${big};margin:0">${esc(f(KIDB))}</p></div>
+    <div class="sec"><p class="note" style="margin:0"><b>For parents:</b> Let your kids hear you pray for the people at work. Children tend to worry less when they know someone is watching over their grown-up. Kids’ corner always uses the World English Bible because it’s easier to read.</p></div>`};
+  openSheet('Kids’ corner',`<p class="note" style="margin-top:0">Who is at work?</p><div class="chips2" id="kidC">${KIDP.map(([p],i)=>`<button data-k="${i}" aria-pressed="${i===k}">${esc(p.charAt(0).toUpperCase()+p.slice(1))}</button>`).join('')}</div><div id="kidBody"></div>`);
+  draw();
+  $('kidC').onclick=e=>{const b=e.target.closest('button[data-k]');if(!b)return;k=+b.dataset.k;store.set('sf-kid',k);[...$('kidC').children].forEach(x=>x.setAttribute('aria-pressed',x===b));draw()};
+}
+
+// ---------- How are you holding up? ----------
+const CQ=['I’ve had trouble sleeping or getting real rest.','I’ve felt on edge, short-tempered or numb.','A call, or something I saw or heard, keeps replaying in my mind.','I’ve pulled away from family, friends or the people I usually lean on.','I’ve leaned on alcohol or something else to cope more than usual.','I’ve felt hopeless, or like a burden to the people around me.'];
+const CA=['Rarely','Some days','Most days'];
+function linesHTML(){
+  const C=S.get('sf-contacts'),L=R().lines.map(k=>LINES[k]);
+  const a=(href,b,s)=>`<a class="btnlink" style="justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px" href="${href}"><span>${esc(b)}</span><span style="white-space:nowrap">${esc(s)}</span></a>`;
+  return C.map(c=>a('tel:'+c.p.replace(/[^\d+]/g,''),c.n,c.p)).join('')+L.map(l=>a(l[2],l[0],l[1])).join('');
+}
+function openCheckin(){
+  openSheet('How are you holding up?',`<p class="note" style="margin-top:0">A quick, private check-in about the last two weeks. It isn’t a test or a diagnosis, and your answers aren’t saved or sent anywhere.</p>
+  <ol style="padding-left:20px;margin:0">${CQ.map((q,i)=>`<li style="margin:14px 0"><div style="margin-bottom:6px">${esc(q)}</div><div class="chips2" data-q="${i}" role="group" aria-label="${esc(q)}">${CA.map((a,j)=>`<button data-a="${j}" aria-pressed="false">${a}</button>`).join('')}</div></li>`).join('')}
+  <li style="margin:14px 0"><div style="margin-bottom:6px">Have you had thoughts of ending your life, or that you’d be better off not here?</div><div class="chips2" data-q="6" role="group" aria-label="Thoughts of ending your life"><button data-a="1" aria-pressed="false">Yes</button><button data-a="0" aria-pressed="false">No</button></div></li></ol>
+  <div class="row"><button class="grow" id="ciGo">See what might help</button></div><p class="note" id="ciMsg"></p><div id="ciOut"></div>`);
+  const ans={};
+  $('shB').onclick=e=>{const b=e.target.closest('button[data-a]');if(!b)return;const g=b.parentElement;ans[g.dataset.q]=+b.dataset.a;[...g.children].forEach(x=>x.setAttribute('aria-pressed',x===b));
+    if(g.dataset.q==='6'&&b.dataset.a==='1')show()};
+  const show=()=>{
+    const out=$('ciOut'),reset='<div class="row"><button class="grow" id="ciReset">Do a two-minute reset</button></div>';
+    if(ans[6]===1){
+      out.innerHTML=`<div class="sec"><h3 style="font-size:26px;margin:0 0 6px">Thank you for being honest.</h3><p style="margin:0 0 8px">Please reach out right now. You don’t have to carry this alone, and you don’t have to figure out what to say. Call or text 988, or call someone below. If you’re in danger right now, call 911. If you can, stay with someone you trust until you’ve talked to someone.</p>${linesHTML()}</div>`;
+    }else{
+      if(Object.keys(ans).filter(k=>k!=='6').length<CQ.length){$('ciMsg').textContent='Answer each question to see suggestions.';return}
+      $('ciMsg').textContent='';
+      const v=CQ.map((_,i)=>ans[i]),tot=v.reduce((a,b)=>a+b,0),most=v.filter(x=>x===2).length;
+      let h,t,showLines=false;
+      if(tot>=7||v[5]===2){h='You’re carrying a lot right now.';t='That’s a heavy load, and it’s common in this work. Please talk to someone this week, and sooner if it gets worse: peer support, a chaplain, your EAP, your doctor or a counselor. Telling one person is a strong first step.';showLines=true}
+      else if(tot>=3||most>0){h='Some of this is wearing on you.';t='That’s common in this work, and it’s a good time to talk to someone you trust: your partner, peer support, a chaplain or a counselor. Try the two-minute reset today, and check in with yourself again in a week.'}
+      else{h='You seem to be holding up.';t='Keep doing what’s working: rest, faith and your people. Check in again anytime, and keep an eye on the people beside you.'}
+      if(v[5]>=1)showLines=true;
+      out.innerHTML=`<div class="sec"><h3 style="font-size:26px;margin:0 0 6px">${h}</h3><p style="margin:0">${t}</p>${showLines?`<p class="note" style="margin:10px 0 0">People you can reach anytime:</p>${linesHTML()}`:''}${reset}</div>`;
+    }
+    const r=$('ciReset');if(r)r.onclick=openReset;out.scrollIntoView({behavior:'smooth',block:'start'});
+  };
+  $('ciGo').onclick=show;
+}
+TOOLS.ceremonies=openCeremonies;TOOLS.specials=openSpecials;TOOLS.kids=openKids;TOOLS.checkin=openCheckin;
 
 applyRole();render();renderLib();renderTalk();memBanner();
 try{if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js')}catch(e){}

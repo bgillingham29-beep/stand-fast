@@ -18,6 +18,9 @@ A free daily devotional web app for those who serve and the people who love them
 - "At home today" step and a "Same page" question that responders and their families share each day
 - Night gratitude prompt, text size, and a backup code to move to a new phone
 - Chaplain's corner for a weekly message
+- Special days (Telecommunicators Week, Fallen Firefighters Memorial Weekend, Nurses Week, Police Week, EMS Week, Memorial Day, 9/11, Veterans Day, Thanksgiving, Christmas, New Year's)
+- Prayers for ceremonies: graduations, badge pinnings, promotions, retirements, memorials, station openings, new apparatus
+- Kids' corner and a private "How are you holding up?" check-in
 - Saved verses (everything personal stays on each phone only)
 - Crisis and peer support lines for each group, including 988
 
