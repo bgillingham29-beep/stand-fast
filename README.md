@@ -1,6 +1,6 @@
 # Stand Fast Devotional
 
-A free daily devotional web app for those who serve and the people who love them: fire, Fire/EMS, EMS, law enforcement, military, hospital workers, and families.
+A free daily devotional web app for those who serve and the people who love them: fire, Fire/EMS, EMS, 911 dispatchers, law enforcement, corrections, military, hospital workers, retirees, and families.
 
 **Open the app:** https://bgillingham29-beep.github.io/stand-fast/
 
@@ -11,7 +11,11 @@ A free daily devotional web app for those who serve and the people who love them
 - Rotating prayers for before the call and after a hard call
 - A daily reflection with a question to sit with
 - "Talking to your people": talking points and sample remarks for leaders after hard calls, suicides, line-of-duty deaths, funerals, and for talking with children
-- Saved verses (kept on each phone only)
+- Two-minute reset (box breathing with a verse) and Listen (read aloud)
+- Private journal, a check-on list, memorial dates, and shareable verse pictures
+- Short series: Elijah and burnout, Psalm 23 for the valley, Back after an injury
+- Your own peer support and chaplain contacts alongside the national lines
+- Saved verses (everything personal stays on each phone only)
 - Crisis and peer support lines for each group, including 988
 
 ## Install on a phone

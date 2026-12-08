@@ -12,7 +12,7 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Stand Fast Devotional</title>
-<meta name="claude:search" content="A daily devotional app with a morning prayer and a night prayer, each paired with a Bible verse and a short reflection, for firefighters, EMS, law enforcement, military, hospital workers and their families. Pick who you are praying as and the reflections, prayers, scene and help lines change to match. Verses come in the King James Version or the World English Bible and focus on stress, hopelessness and mental toughness, with a daily reflection, rotating prayers for before and after a hard call, a talking-points section for leaders after hard calls, suicides, line-of-duty deaths and funerals, and a saved list. Looks like a dawn or night sky over a station, like a chaplain's pocket card.">
+<meta name="claude:search" content="A daily devotional app with a morning prayer and a night prayer, each paired with a Bible verse and a short reflection, for firefighters, EMS, 911 dispatchers, law enforcement, corrections, military, hospital workers, retirees and their families. Pick who you are praying as and the reflections, prayers, scene and help lines change to match. Verses come in the King James Version or the World English Bible and focus on stress, hopelessness and mental toughness, with a daily reflection, rotating prayers for before and after a hard call, tools for box breathing, read-aloud, a private journal, a check-on list, memorial dates, shareable verse pictures, short Bible study series, a talking-points section for leaders after hard calls, suicides, line-of-duty deaths and funerals, and a saved list. Looks like a dawn or night sky over a station, like a chaplain's pocket card.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;1,7..72,400&display=swap" rel="stylesheet">
 <style>
@@ -68,6 +68,9 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;pa
     <option value="le">Law enforcement</option>
     <option value="mil">Military</option>
     <option value="hosp">Hospital worker</option>
+    <option value="dispatch">911 dispatcher</option>
+    <option value="corr">Corrections</option>
+    <option value="retired">Retired from service</option>
     <option value="fam">Family and loved ones</option>
   </select>
 </div>
@@ -92,6 +95,7 @@ body.night .am-only{opacity:0}body:not(.night) .pm-only{opacity:0}
 <div class="scene">
 <svg viewBox="0 0 800 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
   <defs>
+    <pattern id="wire" width="16" height="14" patternUnits="userSpaceOnUse"><circle cx="8" cy="7" r="6" fill="none" stroke="#9a8a90" stroke-width="1.6"/></pattern>
     <linearGradient id="skyA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7a26b"/><stop offset=".6" stop-color="#ffd3a1"/><stop offset="1" stop-color="#ffe9cf"/></linearGradient>
     <linearGradient id="skyP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050a18"/><stop offset=".7" stop-color="#16224a"/><stop offset="1" stop-color="#3a2a3e"/></linearGradient>
     <radialGradient id="sun"><stop offset="0" stop-color="#fff3c4"/><stop offset=".5" stop-color="#ffc163"/><stop offset="1" stop-color="#ffc163" stop-opacity="0"/></radialGradient>
@@ -144,7 +148,22 @@ body.night .am-only{opacity:0}body:not(.night) .pm-only{opacity:0}
     <rect x="92" y="84" width="46" height="38" fill="#9fc3dd" opacity=".75"/>
   </g>
 
-  <g class="fg" data-r="fam" transform="translate(250 140)">
+  <g class="fg" data-r="dispatch" transform="translate(210 150)">
+    <rect x="6" y="0" width="88" height="56" rx="3" fill="#1c2233"/><rect x="12" y="6" width="76" height="44" fill="#3a7bd5" opacity=".85"/>
+    <rect x="106" y="-8" width="88" height="64" rx="3" fill="#1c2233"/><rect x="112" y="-2" width="76" height="52" fill="#5fb3e6" opacity=".85"/>
+    <rect x="206" y="0" width="88" height="56" rx="3" fill="#1c2233"/><rect x="212" y="6" width="76" height="44" fill="#3a7bd5" opacity=".85"/>
+    <path d="M20 40 L40 22 L60 30 L80 14" stroke="#fff" stroke-width="2" fill="none" opacity=".7"/><circle cx="150" cy="24" r="6" fill="#ff7a3d"/>
+    <rect x="44" y="56" width="12" height="6" fill="#1c2233"/><rect x="144" y="56" width="12" height="6" fill="#1c2233"/><rect x="244" y="56" width="12" height="6" fill="#1c2233"/>
+    <rect x="0" y="62" width="300" height="10" fill="#2a1b22"/><rect x="18" y="72" width="10" height="20" fill="#2a1b22"/><rect x="272" y="72" width="10" height="20" fill="#2a1b22"/>
+    <path d="M232 60 q14 -22 28 0" stroke="#0b0b10" stroke-width="4" fill="none"/><rect x="228" y="56" width="8" height="8" rx="2" fill="#0b0b10"/><rect x="256" y="56" width="8" height="8" rx="2" fill="#0b0b10"/>
+  </g>
+  <g class="fg" data-r="corr">
+    <rect x="120" y="170" width="520" height="72" fill="#33212a"/>
+    <rect x="120" y="156" width="520" height="14" fill="url(#wire)"/>
+    <rect x="540" y="92" width="40" height="78" fill="#2a1b22"/><rect x="524" y="66" width="72" height="28" fill="#2a1b22"/><rect x="532" y="72" width="56" height="12" fill="#ffcf7a" opacity=".85"/><path d="M518 66 L560 50 L602 66Z" fill="#2a1b22"/>
+    <g stroke="#1d1118" stroke-width="2"><path d="M170 170v72M230 170v72M290 170v72M350 170v72M410 170v72M470 170v72"/></g>
+  </g>
+  <g class="fg" data-r="fam retired" transform="translate(250 140)">
     <rect x="130" y="8" width="14" height="28" fill="#2a1b22"/>
     <path d="M0 50 L90 0 L180 50Z" fill="#2a1b22"/><rect x="12" y="50" width="156" height="52" fill="#33212a"/>
     <rect x="30" y="62" width="26" height="22" fill="#ffcf7a"/><rect x="124" y="62" width="26" height="22" fill="#ffcf7a"/>
@@ -171,6 +190,7 @@ body.night .am-only{opacity:0}body:not(.night) .pm-only{opacity:0}
 </style>
 <div class="wrap">
 <article class="card" aria-live="polite">
+  <p id="memB" class="memb" hidden></p>
   <span class="tag" id="tTag"></span>
   <p class="verse" id="tVerse"></p>
   <div class="ref" id="tRef"></div>
@@ -182,6 +202,7 @@ body.night .am-only{opacity:0}body:not(.night) .pm-only{opacity:0}
     <button id="next" aria-label="Next day">Next ›</button>
   </div>
   <div class="row">
+    <button id="listen" class="grow">Listen</button>
     <button id="save" class="grow">Save verse</button>
     <button id="copy" class="grow">Copy verse + prayer</button>
   </div>
@@ -218,6 +239,50 @@ dialog h2{font-size:28px;margin-bottom:8px}
   <p class="ask"><b>Sit with this:</b> <span id="rQ"></span></p>
 </article>
 </div>
+<style>
+.memb{background:var(--chip);border-radius:10px;padding:10px 12px;margin:0 0 12px;font-weight:600}
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+@media(min-width:600px){.tools{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tools button{min-height:78px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;padding:10px 12px;line-height:1.15;gap:2px}
+.tools b{font:700 19px "Barlow Condensed",sans-serif}
+.tools span{font-size:13px;color:var(--soft);font-weight:500}
+dialog.sheet{width:min(640px,100vw);max-width:100vw;max-height:92vh;margin:auto auto 0;border-radius:18px 18px 0 0;padding:0;overflow:auto}
+@media(min-width:700px){dialog.sheet{margin:auto;border-radius:18px}}
+.sh-h{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--card);z-index:1}
+.sh-h h2{font-size:26px;margin:0}
+.sh-b{padding:16px 18px 28px}
+.f{display:grid;gap:8px;margin:10px 0}
+.f input,.f textarea{font:16px Barlow,sans-serif;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;width:100%}
+.f textarea{min-height:120px;resize:vertical}
+.lst{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.lst li{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.lst .top{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.lst .top b{font-size:17px}
+.sm,.note{color:var(--soft);font-size:14px}
+.lst button{min-height:40px;font-size:14px;padding:0 12px}
+.lst li.due{border-color:var(--acc);border-width:2px}
+.breath{display:grid;place-items:center;height:250px}
+.orb{width:110px;height:110px;border-radius:50%;background:radial-gradient(circle at 38% 32%,rgba(255,255,255,.45),transparent 60%),var(--acc);transition:transform 4s linear;display:grid;place-items:center;color:#fff;font:700 30px "Barlow Condensed",sans-serif}
+.phase{font:700 26px "Barlow Condensed",sans-serif;text-align:center;margin:6px 0}
+.chips2{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
+.chips2 button{min-height:40px;font-size:14px;padding:0 12px}
+.chips2 button[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
+.card-img{width:100%;border-radius:12px;border:1px solid var(--line);display:block}
+.addc{width:100%;background:rgba(255,255,255,.14);color:#fff;border:1px dashed rgba(255,255,255,.7)}
+</style>
+<div class="wrap">
+<div class="tools">
+  <button data-tool="reset"><b>Two-minute reset</b><span>Box breathing with a verse</span></button>
+  <button data-tool="share"><b>Share verse</b><span>Make a picture to send</span></button>
+  <button data-tool="journal"><b>Journal</b><span>Private, on this phone</span></button>
+  <button data-tool="people"><b>Check on</b><span>People to pray for</span></button>
+  <button data-tool="memorial"><b>Remember</b><span>Memorial dates</span></button>
+  <button data-tool="series"><b>Series</b><span>5 to 7 day studies</span></button>
+  <button data-tool="contacts"><b>My contacts</b><span>Peer support, chaplain</span></button>
+  <button data-tool="help"><b>Get help now</b><span>Crisis lines</span></button>
+</div>
+</div>
+<dialog id="sheet" class="sheet" aria-labelledby="shT"><div class="sh-h"><h2 id="shT"></h2><button id="shX">Close</button></div><div class="sh-b" id="shB"></div></dialog>
 <dialog id="dlg"><h2 id="dH"></h2><p class="prayer" id="dP"></p><p class="ref" id="dV"></p><button id="dClose">Close</button></dialog>
 
 <style>
@@ -290,6 +355,7 @@ footer{padding:18px 0 40px;color:var(--soft);font-size:14px}
   <div class="wrap">
     <h2>You don't carry it alone</h2>
     <p id="helpP"></p>
+    <div class="lines" id="myLines" style="margin-bottom:10px"></div>
     <div class="lines" id="lines"></div>
   </div>
 </section>
@@ -304,9 +370,14 @@ const ROLES={
  le:{sub:'for law enforcement',work:'shift',event:'call',start:'before I go out on patrol',danger:'a dark doorway on a domestic call',mteam:'my fellow officers',yteam:'your fellow officers',buddy:'your partner',safe:'on every stop and every call',back:'on the street',before:'Before the call',emb:'C',lines:['l988','cop','badge']},
  mil:{sub:'for those who serve in uniform',work:'duty day',event:'mission',start:'before the day’s orders come',danger:'a road far from home',mteam:'my unit',yteam:'your unit',buddy:'your battle buddy',safe:'wherever we are sent',back:'on the mission',before:'Before the mission',emb:'C',lines:['vcl','vtext','mos'],tail:'A chaplain or a Military and Family Life Counselor is a good place to start too.'},
  hosp:{sub:'for hospital and healthcare workers',work:'shift',event:'case',start:'before the first page',danger:'a trauma bay at 3 a.m.',mteam:'my team',yteam:'your team',buddy:'a coworker you trust',safe:'and keep every patient safe in our care',back:'at the bedside',before:'Before the shift',emb:'C',lines:['l988','safe','psl','home']},
+ dispatch:{sub:'for 911 dispatchers and telecommunicators',work:'shift',event:'call',start:'before I put on the headset',danger:'a caller screaming for help that you can only hear',mteam:'my fellow dispatchers',yteam:'your fellow dispatchers',buddy:'the dispatcher who sits beside you',safe:'and keep every responder we send safe',back:'on the console',before:'Before the shift',emb:'C',lines:['l988','badge','atease']},
+ corr:{sub:'for corrections officers',work:'shift',event:'incident',start:'before I walk through the gate',danger:'a housing unit when things turn',mteam:'my fellow officers',yteam:'your fellow officers',buddy:'your partner',safe:'inside these walls',back:'behind the walls',before:'Before the shift',emb:'C',lines:['l988','badge','scn']},
+ retired:{sub:'for those retired from service',ret:true,work:'day',event:'call',start:'this morning',danger:'the memories that still come back',mteam:'the crews still serving',yteam:'your old crew',buddy:'someone you served with',safe:'',back:'',emb:'C',lines:['l988','fems','cop','home'],tail:'Your old peer support team or a retiree association is a good place to start too.'},
  fam:{sub:'for the families who wait at home',fam:true,work:'shift',event:'call',emb:'C',lines:['l988','home','fems2','cop2','mos2']}
 };
 const LINES={
+ atease:['911 At Ease International, counseling for responders','1-888-283-2734','tel:18882832734'],
+ scn:['Safe Call Now, for public safety','1-206-459-3020','tel:12064593020'],
  l988:['988 Suicide & Crisis Lifeline','Call or text 988','tel:988'],
  fems:['Fire/EMS Helpline (NVFC)','1-888-731-3473','tel:18887313473'],
  fems2:['Fire/EMS Helpline, for fire and EMS families','1-888-731-3473','tel:18887313473'],
@@ -355,6 +426,36 @@ const V=[
 {s:'pm',th:'Hopelessness',r:'Psalm 30:5',t:'Weeping may stay for the night, but joy comes in the morning.',n:'Some nights are long. Morning still comes.',f:'Some nights are long. Morning still comes.'},
 {s:'pm',th:'Stress',r:'Psalm 91:1–2',t:'He who dwells in the secret place of the Most High will rest in the shadow of the Almighty. I will say of the LORD, “He is my refuge and my fortress; my God, in whom I trust.”',n:'A fortress you don’t have to defend yourself. Rest inside it.',f:'Rest in a fortress you don’t have to defend alone.'}
 ];
+const PR={
+ am:['Lord, thank you for the years I served and the people I served with. Show me where I am needed now, and give me purpose in this new season.',
+  'God, watch over the crews still answering the call today. Bring every one of them home.',
+  'Father, where old calls still visit me, give me peace. Help me talk about what I carry instead of keeping it locked away.',
+  'Lord, keep me connected. Don’t let me pull away from the people who understand.',
+  'God, give me patience and presence with my family, who gave up so much during my years of service.',
+  'Lord, let what I learned help someone younger. Make me a mentor, not just a storyteller.',
+  'Father, give me strength and health for this day, and joy in simple things.'],
+ pm:['Lord, thank you for this day. Quiet the memories that come at night, and give me rest.',
+  'God, keep everyone still on duty tonight safe, and bring them home.',
+  'Father, the calls I still think about, I give them to you again tonight.',
+  'Lord, if I am struggling, give me the courage to reach out to someone, tonight or tomorrow.',
+  'God, thank you for the brothers and sisters I served with. Comfort the ones who are hurting.',
+  'Lord, forgive what I got wrong over the years, and help me forgive myself.',
+  'Father, you are my refuge. Keep my home and my family safe until morning.']};
+const QR={bH:'For those still serving',bS:'Pray for today’s crews',aH:'When the memories come',aS:'For the calls that never left',
+ b:['Lord, watch over everyone answering the call today. Keep them safe and bring them home.',
+  'God, give today’s crews clear heads, steady hands and good partners.',
+  'Father, protect the ones who took my place. Let them serve well and come home whole.',
+  'Lord, be with every dispatcher, firefighter, medic and officer on duty right now.',
+  'God, bless the young ones just starting out. Give them good leaders and long careers.',
+  'Lord, comfort any crew working a hard scene today.',
+  'Father, keep them safe on the road, on the scene and on the way home.'],
+ a:['God, an old call came back today. I bring it to you again. Take what I was never meant to carry.',
+  'Lord, I can still see it. Give me peace, and give me someone to talk to who understands.',
+  'Father, the years didn’t erase it. Heal what is still hurting.',
+  'God, where I still ask “what if,” give me grace.',
+  'Lord, remind me that I did what I could, and that you were there.',
+  'God, don’t let me carry this alone in retirement. Lead me to my people.',
+  'Lord, let your peace meet me where I am right now.']};
 const P={
  am:['Lord, {start}, I give you this {work}. Steady my hands, clear my head, and make me brave when it counts. Watch over {mteam} and bring every one of us home. Let me treat every person I meet with dignity, as if they were my own.',
   'God, I don’t know what this {work} holds, but you do. Give me courage to step in and wisdom to know when to step back. Guard {mteam} as closely as my own life. Make me calm in the chaos so others can find calm in me.',
@@ -526,7 +627,13 @@ let role=store.get('sf-role','fire');if(!ROLES[role])role='fire';
 let off=0,filter='All',saved=store.get('sf-saved',[]),cur=null;
 let ver=store.get('sf-ver','kjv');if(ver!=='web')ver='kjv';
 const vt=v=>ver==='kjv'?v.k:v.t;
-const vByRef=r=>V.find(v=>v.r===r);
+const EXV=[
+ {r:'Psalm 23:1',t:'The LORD is my shepherd: I shall lack nothing.',k:'The LORD is my shepherd; I shall not want.'},
+ {r:'Psalm 23:2',t:'He makes me lie down in green pastures. He leads me beside still waters.',k:'He maketh me to lie down in green pastures: he leadeth me beside the still waters.'},
+ {r:'Psalm 23:3',t:'He restores my soul. He guides me in the paths of righteousness for his name’s sake.',k:'He restoreth my soul: he leadeth me in the paths of righteousness for his name’s sake.'},
+ {r:'Psalm 23:5',t:'You prepare a table before me in the presence of my enemies. You anoint my head with oil. My cup runs over.',k:'Thou preparest a table before me in the presence of mine enemies: thou anointest my head with oil; my cup runneth over.'},
+ {r:'Psalm 23:6',t:'Surely goodness and loving kindness shall follow me all the days of my life, and I will dwell in the LORD’s house forever.',k:'Surely goodness and mercy shall follow me all the days of my life: and I will dwell in the house of the LORD for ever.'}];
+const vByRef=r=>V.find(v=>v.r===r)||EXV.find(v=>v.r===r);
 const dn=()=>{const d=new Date();d.setDate(d.getDate()+off);return dayNum(d)};
 const AM=V.filter(v=>v.s==='am'),PM=V.filter(v=>v.s==='pm');
 const dayNum=d=>Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);
@@ -541,22 +648,24 @@ function applyRole(){
   $('embF').style.display=r.emb==='F'?'block':'none';$('embC').style.display=r.emb==='C'?'block':'none';
   document.querySelectorAll('.fg').forEach(g=>{g.style.display=g.dataset.r.split(' ').includes(role)?'inline':'none'});
   $('tNH').textContent=r.fam?'At home':'On the line';
-  $('qbH').textContent=r.fam?QF.bH:r.before;$('qbS').textContent=r.fam?QF.bS:QW.bS;
-  $('qaH').textContent=r.fam?QF.aH:fill(QW.aH);$('qaS').textContent=r.fam?QF.aS:QW.aS;
+  const QX=r.fam?QF:r.ret?QR:null;
+  $('qbH').textContent=QX?QX.bH:r.before;$('qbS').textContent=QX?QX.bS:QW.bS;
+  $('qaH').textContent=QX?QX.aH:fill(QW.aH);$('qaS').textContent=QX?QX.aS:QW.aS;
   $('helpP').textContent=r.fam?'Loving someone in this work carries its own weight. If you are struggling, or worried about them, reach out now. These lines serve families too.':'Mental toughness includes knowing when to call for backup. If the weight isn’t lifting, or you’re thinking about not being here, reach out now. '+(r.tail||'Peer support, a chaplain or your EAP are good places to start too.');
+  renderMyLines();
   $('lines').innerHTML=r.lines.map(k=>{const l=LINES[k];return `<a href="${l[2]}"><b>${esc(l[0])}</b><span>${esc(l[1])}</span></a>`}).join('');
 }
 function render(){
   document.body.classList.toggle('night',mode==='pm');
   $('bAm').setAttribute('aria-pressed',mode==='am');$('bPm').setAttribute('aria-pressed',mode==='pm');
   const d=new Date();d.setDate(d.getDate()+off);
-  const n=dayNum(d),list=mode==='am'?AM:PM,pr=P[(R().fam?'fam_':'')+mode];
+  const n=dayNum(d),list=mode==='am'?AM:PM,pr=R().ret?PR[mode]:P[(R().fam?'fam_':'')+mode];
   cur=list[mod(n,list.length)];
   cur.prayer=fill(pr[mod(n,pr.length)]);
   $('dayLbl').textContent=(off===0?'Today':d.toLocaleDateString(undefined,{weekday:'long'}))+' · '+d.toLocaleDateString(undefined,{month:'short',day:'numeric'});
   $('tTag').textContent=cur.th==='Toughness'?'Mental toughness':cur.th;
   $('tVerse').textContent=vt(cur);$('tRef').textContent=cur.r+' · '+ver.toUpperCase();$('ver').value=ver;
-  const rl=R().fam?RF:RW,rf=rl[mod(n,rl.length)];
+  const rl=R().fam?RF:R().ret?RW.filter((_,i)=>![1,4].includes(i)):RW,rf=rl[mod(n,rl.length)];
   $('rT').textContent=fill(rf[0]);$('rB').textContent=fill(rf[1]);$('rQ').textContent=fill(rf[2]);
   $('tNote').textContent=R().fam?cur.f:fill(cur.n);
   $('tPH').textContent=mode==='am'?'Morning prayer':'Night prayer';
@@ -573,7 +682,7 @@ function renderLib(){
 }
 function toggle(r){saved=saved.includes(r)?saved.filter(x=>x!==r):[...saved,r];store.set('sf-saved',saved);render();renderLib()}
 function toast(m){$('toast').textContent=m;clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').textContent='',2500)}
-function openD(before){const r=R(),q=r.fam?QF:QW;$('dH').textContent=before?(r.fam?QF.bH:r.before):(r.fam?QF.aH:fill(QW.aH));const n=dn(),arr=before?q.b:q.a,vr=(before?VB:VA)[mod(n,7)],vv=vByRef(vr);$('dP').textContent=fill(arr[mod(n,arr.length)])+' Amen.';$('dV').textContent='“'+vt(vv)+'” '+vr+' ('+ver.toUpperCase()+')';try{$('dlg').showModal()}catch(e){$('dlg').setAttribute('open','')}}
+function openD(before){const r=R(),QX=r.fam?QF:r.ret?QR:null,q=QX||QW;$('dH').textContent=before?(QX?QX.bH:r.before):(QX?QX.aH:fill(QW.aH));const n=dn(),arr=before?q.b:q.a,vr=(before?VB:VA)[mod(n,7)],vv=vByRef(vr);$('dP').textContent=fill(arr[mod(n,arr.length)])+' Amen.';$('dV').textContent='“'+vt(vv)+'” '+vr+' ('+ver.toUpperCase()+')';try{$('dlg').showModal()}catch(e){$('dlg').setAttribute('open','')}}
 
 let topic=0;
 $('topic').innerHTML=TALK.map((k,i)=>`<option value="${i}">${esc(k.t)}</option>`).join('');
@@ -599,7 +708,206 @@ $('qBefore').onclick=()=>openD(true);$('qAfter').onclick=()=>openD(false);
 $('dClose').onclick=()=>{try{$('dlg').close()}catch(e){$('dlg').removeAttribute('open')}};
 $('chips').onclick=e=>{const b=e.target.closest('button');if(b){filter=b.dataset.c;renderLib()}};
 document.querySelector('.lib').addEventListener('click',e=>{const b=e.target.closest('button[data-r]');if(b)toggle(b.dataset.r)});
-applyRole();render();renderLib();renderTalk();
+// ---------- shared helpers for tools ----------
+const S={get:k=>store.get(k,[]),set:(k,v)=>store.set(k,v)};
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const todayStr=()=>ymd(new Date());
+const parseD=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const t0=()=>{const t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())};
+const fmtD=s=>parseD(s).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});
+const daysSince=s=>Math.round((t0()-parseD(s))/864e5);
+const nextAnniv=s=>{const [y,m,d]=s.split('-').map(Number),T=t0();let n=new Date(T.getFullYear(),m-1,d);if(n<T)n=new Date(T.getFullYear()+1,m-1,d);return {days:Math.round((n-T)/864e5),years:n.getFullYear()-y}};
+let stopReset=null;
+function openSheet(t,html){$('shT').textContent=t;$('shB').innerHTML=html;$('shB').onclick=null;const d=$('sheet');if(!d.open){try{d.showModal()}catch(e){d.setAttribute('open','')}}d.scrollTop=0}
+function closeSheet(){if(stopReset)stopReset();const d=$('sheet');try{d.close()}catch(e){d.removeAttribute('open')}}
+$('shX').onclick=closeSheet;
+$('sheet').addEventListener('close',()=>{if(stopReset)stopReset()});
+const tapTwice=b=>{if(b.dataset.c==='1')return true;b.dataset.c='1';b.textContent='Tap again to remove';return false};
+
+// ---------- Listen (read aloud) ----------
+let speaking=false;
+$('listen').onclick=()=>{
+  try{
+    const ss=window.speechSynthesis;if(!ss||!window.SpeechSynthesisUtterance)throw 0;
+    if(speaking){ss.cancel();speaking=false;$('listen').textContent='Listen';return}
+    const u=new SpeechSynthesisUtterance(`${vt(cur)} ${cur.r.replace('–',' through ')}. ${$('tNote').textContent} ${mode==='am'?'Morning':'Night'} prayer. ${cur.prayer} Amen.`);
+    u.rate=.95;u.onend=u.onerror=()=>{speaking=false;$('listen').textContent='Listen'};
+    ss.cancel();ss.speak(u);speaking=true;$('listen').textContent='Stop';
+  }catch(e){toast('Read aloud isn’t available on this device.')}
+};
+
+// ---------- Two-minute reset ----------
+const RV=['Psalm 46:1','John 14:27','Isaiah 41:10','Philippians 4:6–7','Psalm 4:8','Matthew 11:28–30','Isaiah 40:31'];
+function openReset(){
+  const vv=vByRef(RV[mod(dn(),RV.length)]);
+  openSheet('Two-minute reset',`<p class="note" style="margin-top:0">Breathe in for 4, hold for 4, out for 4, hold for 4. Eight rounds takes about two minutes. Works in the rig, the bathroom or the parking lot.</p>
+  <div class="breath"><div class="orb" id="orb">4</div></div>
+  <p class="phase" id="ph">Ready when you are</p><p class="note" style="text-align:center;margin:0" id="rleft"></p>
+  <div class="row"><button class="grow" id="rgo">Start</button></div>
+  <div class="sec"><p style="font:400 18px/1.55 Literata,Georgia,serif;margin:0">“${esc(vt(vv))}”</p><p class="ref">${esc(vv.r)} · ${ver.toUpperCase()}</p></div>`);
+  let t=null,i=0;const PH=['Breathe in','Hold','Breathe out','Hold'],orb=$('orb');
+  const stop=msg=>{clearInterval(t);t=null;$('rgo').textContent='Start again';orb.style.transform='scale(1)';if(msg)$('ph').textContent=msg};
+  stopReset=()=>{clearInterval(t);t=null;stopReset=null};
+  $('rgo').onclick=()=>{
+    if(t){stop('Paused');return}
+    i=0;$('rgo').textContent='Stop';
+    const tick=()=>{
+      if(i>=128){stop('Well done. Carry that calm with you.');$('rleft').textContent='';return}
+      const ph=Math.floor(i/4)%4,c=4-(i%4);
+      $('ph').textContent=PH[ph];orb.textContent=c;
+      if(i%4===0){if(ph===0)orb.style.transform='scale(1.7)';if(ph===2)orb.style.transform='scale(1)'}
+      $('rleft').textContent='Round '+(Math.floor(i/16)+1)+' of 8';i++;
+    };
+    tick();t=setInterval(tick,1000);
+  };
+}
+
+// ---------- Share verse picture ----------
+function openShare(){
+  const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d'),night=mode==='pm';
+  const g=x.createLinearGradient(0,0,0,1350);
+  if(night){g.addColorStop(0,'#050a18');g.addColorStop(1,'#2a2140')}else{g.addColorStop(0,'#f7a26b');g.addColorStop(1,'#ffe9cf')}
+  x.fillStyle=g;x.fillRect(0,0,1080,1350);
+  x.fillStyle=night?'#f4f0dc':'#fff3d6';x.beginPath();x.arc(night?860:540,night?200:1260,night?64:260,0,Math.PI*2);x.fill();
+  const ink=night?'#eef0f7':'#1c1820',text='“'+vt(cur)+'”';
+  const wrap=w=>{const out=[];let l='';for(const wd of text.split(' ')){const t=l?l+' '+wd:wd;if(x.measureText(t).width>w&&l){out.push(l);l=wd}else l=t}if(l)out.push(l);return out};
+  let size=68,L;
+  do{x.font=`${size}px Literata, Georgia, serif`;L=wrap(880);size-=4}while(L.length*size*1.42>780&&size>30);
+  size+=4;x.font=`${size}px Literata, Georgia, serif`;x.fillStyle=ink;
+  const lh=size*1.42;let y=Math.max(170,(1080-L.length*lh)/2+size);
+  L.forEach(l=>{x.fillText(l,100,y);y+=lh});
+  x.font='600 44px Barlow, sans-serif';x.fillStyle=night?'#ff9a5c':'#b3121f';x.fillText(cur.r+' ('+ver.toUpperCase()+')',100,y+28);
+  x.fillStyle=ink;x.font='700 56px "Barlow Condensed", sans-serif';x.fillText('Stand Fast',100,1250);
+  x.font='500 32px Barlow, sans-serif';x.fillText('Daily devotional '+R().sub,100,1295);
+  let url='';try{url=c.toDataURL('image/png')}catch(e){}
+  openSheet('Share verse',`<img class="card-img" alt="Picture of ${esc(cur.r)}" src="${url}"><p class="note">Press and hold the picture to save it or send it.</p><div class="row"><button class="grow" id="cshare">Share picture</button></div><p class="note" id="cmsg"></p>`);
+  $('cshare').onclick=async()=>{
+    try{
+      const b=await new Promise(r=>c.toBlob(r,'image/png'));const f=new File([b],'stand-fast-verse.png',{type:'image/png'});
+      if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],text:vt(cur)+' — '+cur.r});else throw 0;
+    }catch(e){if(e&&e.name==='AbortError')return;$('cmsg').textContent='Sharing isn’t available here. Press and hold the picture instead.'}
+  };
+}
+
+// ---------- Journal ----------
+function openJournal(){
+  const t=todayStr(),cur0=(S.get('sf-journal').find(e=>e.d===t)||{}).t||'';
+  openSheet('Journal',`<p class="note" style="margin-top:0">Private. Saved only on this phone, never uploaded. If you delete the app or clear your browser, it’s gone.</p>
+  <div class="f"><label for="jt"><b>Today, ${esc(fmtD(t))}</b></label><textarea id="jt" placeholder="What are you grateful for? What’s weighing on you?">${esc(cur0)}</textarea></div>
+  <div class="row"><button class="grow" id="js">Save</button><button class="grow" id="jc">Copy all</button></div><p class="note" id="jm"></p><ul class="lst" id="jl"></ul>`);
+  const draw=()=>{const J=S.get('sf-journal').slice().sort((a,b)=>b.d.localeCompare(a.d));
+    $('jl').innerHTML=J.length?J.map(e=>`<li><div class="top"><b>${esc(fmtD(e.d))}</b><button data-del="${esc(e.d)}">Delete</button></div><div style="white-space:pre-wrap;margin-top:6px">${esc(e.t)}</div></li>`).join(''):'<li class="note">No entries yet.</li>'};
+  draw();
+  $('js').onclick=()=>{const v=$('jt').value.trim();const J=S.get('sf-journal').filter(e=>e.d!==t);if(v)J.push({d:t,t:v});S.set('sf-journal',J);$('jm').textContent='Saved.';draw()};
+  $('jl').onclick=e=>{const b=e.target.closest('button[data-del]');if(!b||!tapTwice(b))return;S.set('sf-journal',S.get('sf-journal').filter(x=>x.d!==b.dataset.del));draw()};
+  $('jc').onclick=async()=>{const J=S.get('sf-journal').slice().sort((a,b)=>a.d.localeCompare(b.d));
+    try{await navigator.clipboard.writeText(J.map(e=>fmtD(e.d)+'\n'+e.t).join('\n\n'));$('jm').textContent='Copied.'}catch(e){$('jm').textContent='Copy was blocked here.'}};
+}
+
+// ---------- People to check on ----------
+function openPeople(){
+  openSheet('People to check on',`<p class="prayer" style="margin-top:0">Lord, watch over each person on this list. Give me the courage to reach out and the right words when I do. <span class="amen">Amen.</span></p>
+  <div class="f"><input id="pn" placeholder="Name" autocomplete="off" aria-label="Name"><input id="pnote" placeholder="Note (optional), like back from injury" autocomplete="off" aria-label="Note"></div>
+  <div class="row"><button class="grow" id="pa">Add</button></div>
+  <p class="note">Anyone you haven’t checked on in 7 days is outlined. Saved only on this phone.</p><ul class="lst" id="pl"></ul>`);
+  const draw=()=>{const P2=S.get('sf-people');
+    $('pl').innerHTML=P2.length?P2.map((p,i)=>{const ds=p.last?daysSince(p.last):null,due=ds===null||ds>=7;
+      return `<li class="${due?'due':''}"><div class="top"><b>${esc(p.n)}</b><span class="sm">${ds===null?'Not checked on yet':ds===0?'Checked on today':'Last check-in '+ds+(ds===1?' day':' days')+' ago'}</span></div>${p.note?`<div class="sm" style="margin-top:4px">${esc(p.note)}</div>`:''}<div class="row" style="margin-top:8px"><button class="grow" data-ck="${i}">I checked on them today</button><button data-rm="${i}">Remove</button></div></li>`}).join(''):'<li class="note">Add someone you want to pray for and check on.</li>'};
+  draw();
+  $('pa').onclick=()=>{const n=$('pn').value.trim();if(!n)return;const P2=S.get('sf-people');P2.push({n,note:$('pnote').value.trim(),last:null});S.set('sf-people',P2);$('pn').value='';$('pnote').value='';draw()};
+  $('pl').onclick=e=>{const P2=S.get('sf-people'),c=e.target.closest('button[data-ck]'),r=e.target.closest('button[data-rm]');
+    if(c){P2[+c.dataset.ck].last=todayStr();S.set('sf-people',P2);draw()}
+    if(r&&tapTwice(r)){P2.splice(+r.dataset.rm,1);S.set('sf-people',P2);draw()}};
+}
+
+// ---------- Memorial dates ----------
+function memBanner(){
+  const M=S.get('sf-mem').map(m=>({...m,...nextAnniv(m.d)})).filter(m=>m.days<=7).sort((a,b)=>a.days-b.days),b=$('memB');
+  if(!M.length){b.hidden=true;return}
+  b.hidden=false;b.textContent=(M[0].days===0?'Today we remember ':'This week we remember ')+M.map(m=>m.n).join(', ')+'.';
+}
+function openMemorial(){
+  openSheet('Remember',`<p class="prayer" style="margin-top:0">Lord, we remember those who served and are gone. Thank you for their lives. Comfort their families and keep their names on our hearts. <span class="amen">Amen.</span></p>
+  <div class="f"><input id="mn" placeholder="Name" autocomplete="off" aria-label="Name"><label class="sm" for="md">Date</label><input id="md" type="date"><input id="mnote" placeholder="Note (optional), like Engine 21, line of duty" autocomplete="off" aria-label="Note"></div>
+  <div class="row"><button class="grow" id="ma">Add</button></div><p class="note" id="mm">The week of each anniversary, their name shows on the Today card.</p><ul class="lst" id="ml"></ul>`);
+  const draw=()=>{const M=S.get('sf-mem').map((m,i)=>({...m,i,...nextAnniv(m.d)})).sort((a,b)=>a.days-b.days);
+    $('ml').innerHTML=M.length?M.map(m=>`<li class="${m.days<=7?'due':''}"><div class="top"><b>${esc(m.n)}</b><span class="sm">${m.days===0?'Today':'In '+m.days+(m.days===1?' day':' days')}</span></div><div class="sm">${esc(fmtD(m.d))}${m.years>0?' · '+m.years+(m.years===1?' year':' years'):''}${m.note?' · '+esc(m.note):''}</div><div class="row" style="margin-top:8px"><button data-rm="${m.i}">Remove</button></div></li>`).join(''):'<li class="note">No names yet.</li>'};
+  draw();
+  $('ma').onclick=()=>{const n=$('mn').value.trim(),d=$('md').value;if(!n||!/^\d{4}-\d{2}-\d{2}$/.test(d)){$('mm').textContent='Add a name and a date.';return}
+    const M=S.get('sf-mem');M.push({n,d,note:$('mnote').value.trim()});S.set('sf-mem',M);$('mn').value='';$('mnote').value='';$('mm').textContent='Added.';draw();memBanner()};
+  $('ml').onclick=e=>{const r=e.target.closest('button[data-rm]');if(!r||!tapTwice(r))return;const M=S.get('sf-mem');M.splice(+r.dataset.rm,1);S.set('sf-mem',M);draw();memBanner()};
+}
+
+// ---------- My contacts ----------
+function renderMyLines(){
+  const C=S.get('sf-contacts');
+  $('myLines').innerHTML=C.map(c=>`<a href="tel:${esc(c.p.replace(/[^\d+]/g,''))}"><b>${esc(c.n)}</b><span>${esc(c.p)}</span></a>`).join('')+`<button class="addc" id="addc">${C.length?'Edit my contacts':'+ Add your peer support team or chaplain'}</button>`;
+  $('addc').onclick=openContacts;
+}
+function openContacts(){
+  openSheet('My contacts',`<p class="note" style="margin-top:0">Add your peer support team, chaplain, EAP or a trusted friend. They show at the top of “You don’t carry it alone.” Saved only on this phone.</p>
+  <div class="f"><input id="cn" placeholder="Name, like Peer support team" autocomplete="off" aria-label="Name"><input id="cp" type="tel" placeholder="Phone number" autocomplete="off" aria-label="Phone number"></div>
+  <div class="row"><button class="grow" id="ca">Add</button></div><ul class="lst" id="cl"></ul>`);
+  const draw=()=>{const C=S.get('sf-contacts');
+    $('cl').innerHTML=C.length?C.map((c,i)=>`<li><div class="top"><b>${esc(c.n)}</b><span class="sm">${esc(c.p)}</span></div><div class="row" style="margin-top:8px"><button data-rm="${i}">Remove</button></div></li>`).join(''):'<li class="note">Nothing added yet.</li>';renderMyLines()};
+  draw();
+  $('ca').onclick=()=>{const n=$('cn').value.trim(),p=$('cp').value.trim();if(!n||!p)return;const C=S.get('sf-contacts');C.push({n,p});S.set('sf-contacts',C);$('cn').value='';$('cp').value='';draw()};
+  $('cl').onclick=e=>{const r=e.target.closest('button[data-rm]');if(!r||!tapTwice(r))return;const C=S.get('sf-contacts');C.splice(+r.dataset.rm,1);S.set('sf-contacts',C);draw()};
+}
+
+// ---------- Series ----------
+const SERIES=[
+ {id:'elijah',t:'Elijah and burnout',d:'Five days with a prophet who hit the wall, and how God met him there.',days:[
+  ['Running on empty','Right after his biggest victory, Elijah ran for his life, sat down alone in the wilderness and told God he had nothing left (1 Kings 19:3–4). Burnout often follows the big call, not the small one. If you’re there, you’re in good company, and you are not done. If “nothing left” has started to mean not wanting to be here, call or text 988 today.','Matthew 11:28–30','Lord, I’m tired in ways sleep doesn’t fix. Meet me in this wilderness.'],
+  ['Sleep and a meal','God’s first answer to Elijah wasn’t a lecture. An angel woke him, fed him, and let him sleep again (1 Kings 19:5–6). Sometimes the most spiritual thing you can do today is eat, drink water and rest.','Psalm 3:5','Father, help me take care of the body you gave me. Give me real rest tonight.'],
+  ['Too much for one person','The angel told Elijah the journey was too great for him (1 Kings 19:7). God never expected you to carry this career on willpower alone.','Isaiah 40:31','Lord, the road is long. Renew my strength for the part in front of me today.'],
+  ['The quiet voice','God wasn’t in the wind, the earthquake or the fire. He came in a gentle whisper (1 Kings 19:11–12). After years of tones and sirens, quiet can feel strange. Make room for it anyway.','Psalm 46:1','God, quiet the noise in me so I can hear you.'],
+  ['You are not the only one','Elijah thought he was the only one left. God told him there were thousands more, and gave him Elisha to walk with (1 Kings 19:18–19). Isolation lies to you. Find your people.','Ecclesiastes 4:9–10','Lord, show me who walks beside me, and give me the courage to let them in.']]},
+ {id:'ps23',t:'Psalm 23 for the valley',d:'Six days, one verse at a time, through the most familiar psalm.',days:[
+  ['My shepherd','Before you lead anyone, you are led. You don’t have to have every answer today.','Psalm 23:1','Lord, be my shepherd today. I let you lead.'],
+  ['Made to lie down','Sometimes God has to make us rest. Green pastures and still water aren’t a reward for finishing the work. They’re part of it.','Psalm 23:2','Father, lead me to rest, even when I resist it.'],
+  ['He restores','Whatever this work has worn down in you, restoring it is His work, not a project you have to fix alone.','Psalm 23:3','God, restore what has been worn down in me.'],
+  ['Through the valley','The valley is real, and you walk through it more than most. Through it. You don’t live there, and you aren’t alone in it.','Psalm 23:4','Lord, walk with me through every valley I’m sent into.'],
+  ['A table and a cup','Even with trouble close by, God sets a table. Look for the good you’ve been given today: a meal with your crew, a laugh, a hug from your kid.','Psalm 23:5','Thank you for the good things you’ve set in front of me, even in a hard season.'],
+  ['Following me home','Goodness and mercy aren’t only out ahead of you. They’re following you, all the way home.','Psalm 23:6','Lord, let goodness and mercy follow me home tonight.']]},
+ {id:'injury',t:'Back after an injury',d:'Five days for the road back to duty, or to a new normal.',days:[
+  ['Not finished','An injury can leave you feeling sidelined and forgotten. You are still part of the team, and God is not done with you.','Jeremiah 29:11','Lord, remind me that my story isn’t over.'],
+  ['Healing takes time','Bodies and spirits heal on their own schedule. Showing up for rehab is faithfulness too.','Psalm 147:3','God, give me patience with my healing.'],
+  ['Pressed, not crushed','Pain, paperwork and wondering if you’ll ever be the same. Name it honestly, and hold on to the “yet not.”','2 Corinthians 4:8–9','Lord, when I feel crushed, hold me together.'],
+  ['Strength for the next step','Coming back may look different than before. Ask for strength for the next step, not the whole road.','Isaiah 40:31','Father, give me strength for the next step.'],
+  ['Back with your people','Going back to duty, or into a new role, can stir up fear about the day you got hurt. Talk about it with someone you trust.','Isaiah 41:10','Lord, go with me as I return. Calm the fear and steady my hands.']]}
+];
+function openSeries(){
+  const prog=store.get('sf-series',{});
+  const list=()=>{
+    openSheet('Series',`<p class="note" style="margin-top:0">Short studies to work through at your own pace.</p><ul class="lst">${SERIES.map((s,i)=>{const done=(prog[s.id]||[]).length;
+      return `<li><div class="top"><b>${esc(s.t)}</b><span class="sm">${done} of ${s.days.length} done</span></div><div class="sm" style="margin:4px 0 8px">${esc(s.d)}</div><button data-s="${i}" style="width:100%">${done?'Continue':'Start'}</button></li>`}).join('')}</ul>`);
+    $('shB').onclick=e=>{const b=e.target.closest('button[data-s]');if(b)show(+b.dataset.s,null)};
+  };
+  const show=(si,di)=>{
+    const s=SERIES[si],done=prog[s.id]||[];
+    if(di===null){di=s.days.findIndex((_,i)=>!done.includes(i));if(di<0)di=0}
+    const d=s.days[di],vv=vByRef(d[2]);
+    openSheet(s.t,`<div class="chips2">${s.days.map((_,i)=>`<button data-d="${i}" aria-pressed="${i===di}">${done.includes(i)?'✓ ':''}Day ${i+1}</button>`).join('')}</div>
+      <h3 style="font-size:28px;margin:8px 0">${esc(d[0])}</h3>
+      <p style="font:400 20px/1.5 Literata,Georgia,serif;margin:0 0 4px">“${esc(vt(vv))}”</p><p class="ref">${esc(d[2])} · ${ver.toUpperCase()}</p>
+      <div class="sec"><p style="margin:0">${esc(d[1])}</p></div>
+      <div class="sec"><p class="prayer" style="margin:0">${esc(d[3])} <span class="amen">Amen.</span></p></div>
+      <div class="row"><button id="sback">All series</button><button class="grow" id="sdone">${done.includes(di)?'Done ✓':'Mark this day done'}</button></div>`);
+    $('shB').onclick=e=>{
+      const b=e.target.closest('button[data-d]');if(b){show(si,+b.dataset.d);return}
+      if(e.target.id==='sback'){list();return}
+      if(e.target.id==='sdone'){const a=new Set(prog[s.id]||[]);a.add(di);prog[s.id]=[...a];store.set('sf-series',prog);show(si,di)}
+    };
+  };
+  list();
+}
+
+const TOOLS={reset:openReset,share:openShare,journal:openJournal,people:openPeople,memorial:openMemorial,series:openSeries,contacts:openContacts,
+  help:()=>document.querySelector('.help').scrollIntoView({behavior:'smooth'})};
+document.querySelector('.tools').onclick=e=>{const b=e.target.closest('button[data-tool]');if(b)TOOLS[b.dataset.tool]()};
+
+applyRole();render();renderLib();renderTalk();memBanner();
 try{if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js')}catch(e){}
 }
 </script>
