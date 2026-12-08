@@ -635,7 +635,12 @@ const TALK=[
 ];
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-let mode=(()=>{const h=new Date().getHours();return h>=5&&h<17?'am':'pm'})();
+// Morning runs 4:01 AM to 3:59 PM; night runs 4:00 PM to 4:00 AM.
+const minsNow=()=>{const t=new Date();return t.getHours()*60+t.getMinutes()};
+const autoMode=()=>{const m=minsNow();return m>=241&&m<960?'am':'pm'};
+// The hours after midnight belong to the previous evening's night devotion.
+const devDate=()=>{const t=new Date();if(minsNow()<241)t.setDate(t.getDate()-1);return t};
+let mode=autoMode(),lastAuto=mode;
 let role=store.get('sf-role','fire');if(!ROLES[role])role='fire';
 let off=0,filter='All',saved=store.get('sf-saved',[]),cur=null;
 let ver=store.get('sf-ver','kjv');if(ver!=='web')ver='kjv';
@@ -647,7 +652,7 @@ const EXV=[
  {r:'Psalm 23:5',t:'You prepare a table before me in the presence of my enemies. You anoint my head with oil. My cup runs over.',k:'Thou preparest a table before me in the presence of mine enemies: thou anointest my head with oil; my cup runneth over.'},
  {r:'Psalm 23:6',t:'Surely goodness and loving kindness shall follow me all the days of my life, and I will dwell in the LORD’s house forever.',k:'Surely goodness and mercy shall follow me all the days of my life: and I will dwell in the house of the LORD for ever.'}];
 const vByRef=r=>V.find(v=>v.r===r)||EXV.find(v=>v.r===r);
-const dn=()=>{const d=new Date();d.setDate(d.getDate()+off);return dayNum(d)};
+const dn=()=>{const d=devDate();d.setDate(d.getDate()+off);return dayNum(d)};
 const AM=V.filter(v=>v.s==='am'),PM=V.filter(v=>v.s==='pm');
 const dayNum=d=>Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);
 const mod=(a,n)=>((a%n)+n)%n;
@@ -671,7 +676,7 @@ function applyRole(){
 function render(){
   document.body.classList.toggle('night',mode==='pm');
   $('bAm').setAttribute('aria-pressed',mode==='am');$('bPm').setAttribute('aria-pressed',mode==='pm');
-  const d=new Date();d.setDate(d.getDate()+off);
+  const d=devDate();d.setDate(d.getDate()+off);
   const n=dayNum(d),list=mode==='am'?AM:PM,pr=R().ret?PR[mode]:P[(R().fam?'fam_':'')+mode];
   cur=list[mod(n,list.length)];
   cur.prayer=fill(pr[mod(n,pr.length)]);
@@ -933,12 +938,12 @@ function applyZoom(){const z=store.get('sf-text','normal');document.body.style.z
 function gratRender(){
   const w=$('gWrap');if(!w)return;
   w.hidden=mode!=='pm'||off!==0;
-  const e=S.get('sf-journal').find(x=>x.d===todayStr());
+  const e=S.get('sf-journal').find(x=>x.d===ymd(devDate()));
   const m=e&&e.t.match(/One good thing: (.*)/);
   $('gIn').value=m?m[1]:'';$('gMsg').textContent=m?'Saved to today’s journal.':'';
 }
 $('gSave').onclick=()=>{
-  const v=$('gIn').value.trim();if(!v)return;const t=todayStr();
+  const v=$('gIn').value.trim();if(!v)return;const t=ymd(devDate());
   const J=S.get('sf-journal'),e=J.find(x=>x.d===t),line='One good thing: '+v;
   if(e){e.t=/One good thing: .*/.test(e.t)?e.t.replace(/One good thing: .*/,line):e.t+'\n'+line}else J.push({d:t,t:line});
   S.set('sf-journal',J);$('gMsg').textContent='Saved to today’s journal.';
@@ -1050,7 +1055,7 @@ const nextSpan=s=>{const T=t0();for(const y of [T.getFullYear()-1,T.getFullYear(
 const fmtSpan=([a,b])=>{const o={month:'short',day:'numeric'};return a.getTime()===b.getTime()?a.toLocaleDateString(undefined,o):a.toLocaleDateString(undefined,o)+' – '+b.toLocaleDateString(undefined,o)};
 const specHTML=s=>{const vv=vByRef(s.v);return `<h3 style="font-size:clamp(24px,5vw,30px);margin:10px 0 8px">${esc(s.t)}</h3><p style="margin:0 0 10px">${esc(s.x)}</p><p style="font:400 18px/1.5 Literata,Georgia,serif;margin:0">“${esc(vt(vv))}”</p><p class="ref">${esc(s.v)} · ${ver.toUpperCase()}</p><p class="prayer" style="margin:8px 0 0">${esc(s.p)} <span class="amen">Amen.</span></p>`};
 function renderSpecial(){
-  const d=new Date();d.setDate(d.getDate()+off);const L=specialsOn(d),c=$('spec');
+  const d=devDate();d.setDate(d.getDate()+off);const L=specialsOn(d),c=$('spec');
   if(!L.length){c.hidden=true;return}
   c.hidden=false;c.innerHTML=L.map(s=>`<span class="tag">Special day</span>${specHTML(s)}`).join('<div class="sec"></div>');
 }
@@ -1153,6 +1158,9 @@ function openCheckin(){
 }
 TOOLS.ceremonies=openCeremonies;TOOLS.specials=openSpecials;TOOLS.kids=openKids;TOOLS.checkin=openCheckin;
 
+// Switch on its own at 4:00 PM and 4:01 AM while the app is open.
+const autoTick=()=>{const a=autoMode();if(a!==lastAuto){lastAuto=a;mode=a;off=0;render();renderTalk()}};
+setInterval(autoTick,20000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)autoTick()});
 applyRole();render();renderLib();renderTalk();memBanner();
 try{if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js')}catch(e){}
 }
