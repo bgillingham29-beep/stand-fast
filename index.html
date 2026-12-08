@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#b3121f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Stand Fast">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Stand Fast Devotional</title>
+<meta name="claude:search" content="A daily devotional app with a morning prayer and a night prayer, each paired with a Bible verse and a short reflection, for firefighters, EMS, law enforcement, military, hospital workers and their families. Pick who you are praying as and the reflections, prayers, scene and help lines change to match. Verses come in the King James Version or the World English Bible and focus on stress, hopelessness and mental toughness, with a daily reflection, rotating prayers for before and after a hard call, a talking-points section for leaders after hard calls, suicides, line-of-duty deaths and funerals, and a saved list. Looks like a dawn or night sky over a station, like a chaplain's pocket card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;1,7..72,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: steady, plain-spoken, like a chaplain talking to a crew at shift change
+   IDEA: a pocket devotional card carried on duty, flipped between dawn and night
+   PICTURE: the chosen service's place (station, ambulance, cruiser, flag, hospital, home) under sunrise or moon
+   COLOUR and TYPE: dawn peach + engine red by day; deep night navy + ember by night. Barlow Condensed, Literata for scripture
+   LAYOUT: one centred column — role picker, scene, verse, reflection, prayer, then tools and help */
+:root{color-scheme:light;--bg:#fbe3d2;--card:#fff7f1;--ink:#1c1820;--soft:#5b4d52;--acc:#b3121f;--line:#ecc8b4;--chip:#f6d2bd}
+body.night{color-scheme:dark;--bg:#0c1222;--card:#141c31;--ink:#eef0f7;--soft:#a9b0c6;--acc:#ff7a3d;--line:#26314f;--chip:#1d2742}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip;transition:background .6s}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+.wrap{max-width:720px;margin:0 auto;padding:0 max(4vw,16px)}
+button,select{font:600 16px Barlow,sans-serif;min-height:44px;border-radius:10px;cursor:pointer;color:var(--ink);background:var(--chip);border:1px solid var(--line);padding:0 16px}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px}
+.brand h1{font-size:32px;letter-spacing:.01em}
+.brand small{display:block;font-size:14px;color:var(--soft);font-family:Barlow,sans-serif}
+.seg{display:flex;background:var(--chip);border:1px solid var(--line);border-radius:12px;padding:3px}
+.seg button{border:0;background:none;border-radius:9px}
+.seg button[aria-pressed=true]{background:var(--acc);color:#fff}
+.who{display:flex;align-items:center;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+.who label{font-weight:600;color:var(--soft)}
+.who select{flex:1 1 220px;padding-right:12px}
+.emb{display:none}
+</style>
+<div class="wrap">
+<header>
+  <div class="brand">
+    <svg id="embF" class="emb" width="52" height="52" viewBox="0 0 48 48" role="img" aria-label="Saint Florian pouring water on a burning house"><title>Saint Florian</title><circle cx="18" cy="9" r="7" fill="none" stroke="#e0a63a" stroke-width="2"/><path d="M9 5 V45" stroke="var(--acc)" stroke-width="1.6" stroke-linecap="round"/><path d="M9 5 l5 2 -5 2z" fill="var(--acc)"/><circle cx="18" cy="10.5" r="3.8" fill="var(--acc)"/><path d="M14 9.5 Q18 2.5 22 9.5Z" fill="var(--acc)"/><path d="M18 4 q4 -2 6 1" stroke="var(--acc)" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M12 16 H24 L27 35 H9Z" fill="var(--acc)"/><path d="M12 16 L7 33 L11 33Z" fill="var(--acc)" opacity=".7"/><path d="M10 18 H11" stroke="var(--acc)" stroke-width="3" stroke-linecap="round"/><rect x="12.5" y="35" width="3.5" height="10" fill="var(--acc)"/><rect x="20" y="35" width="3.5" height="10" fill="var(--acc)"/><path d="M23 18.5 L31 15.5" stroke="var(--acc)" stroke-width="3" stroke-linecap="round"/><path d="M30.5 11 L37 13 L35 19.5 L29.5 17Z" fill="var(--acc)"/><path d="M36 20 q2 5 1.5 10 M38.5 19.5 q2.2 5 1 10" stroke="#5fb3e6" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M32 38 L38.5 32 L45 38 V45 H32Z" fill="var(--acc)" opacity=".75"/><path d="M35.5 38 q0.5-4 2.5-5.5 q0 2.5 1.8 4 q0.8-1.8 0-3.6 q2.8 2 2 5.1Z" fill="#ff9a3d"/></svg>
+    <svg id="embC" class="emb" width="52" height="52" viewBox="0 0 48 48" role="img" aria-label="Cross"><title>Cross</title><circle cx="24" cy="24" r="21" fill="none" stroke="#e0a63a" stroke-width="2"/><rect x="20.5" y="8" width="7" height="32" rx="1" fill="var(--acc)"/><rect x="12" y="16" width="24" height="7" rx="1" fill="var(--acc)"/></svg>
+    <div><h1>Stand Fast</h1><small id="sub">Daily devotional for those who serve</small></div>
+  </div>
+  <div class="seg" role="group" aria-label="Prayer time">
+    <button id="bAm" aria-pressed="true">Morning</button>
+    <button id="bPm" aria-pressed="false">Night</button>
+  </div>
+</header>
+<div class="who">
+  <label for="role">Praying as</label>
+  <select id="role">
+    <option value="fire">Fire</option>
+    <option value="fireems">Fire/EMS</option>
+    <option value="ems">EMS</option>
+    <option value="le">Law enforcement</option>
+    <option value="mil">Military</option>
+    <option value="hosp">Hospital worker</option>
+    <option value="fam">Family and loved ones</option>
+  </select>
+</div>
+<div class="who">
+  <label for="ver">Bible version</label>
+  <select id="ver">
+    <option value="kjv">King James Version (KJV)</option>
+    <option value="web">World English Bible (WEB)</option>
+  </select>
+</div>
+</div>
+
+<style>
+.scene{position:relative;height:clamp(170px,34vw,240px);border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.day{position:absolute;left:16px;bottom:12px;color:#fff;font:700 22px "Barlow Condensed",sans-serif;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.am-only,.pm-only{transition:opacity .6s}
+body.night .am-only{opacity:0}body:not(.night) .pm-only{opacity:0}
+.fg{display:none}
+</style>
+<div class="wrap">
+<div class="scene">
+<svg viewBox="0 0 800 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="skyA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7a26b"/><stop offset=".6" stop-color="#ffd3a1"/><stop offset="1" stop-color="#ffe9cf"/></linearGradient>
+    <linearGradient id="skyP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050a18"/><stop offset=".7" stop-color="#16224a"/><stop offset="1" stop-color="#3a2a3e"/></linearGradient>
+    <radialGradient id="sun"><stop offset="0" stop-color="#fff3c4"/><stop offset=".5" stop-color="#ffc163"/><stop offset="1" stop-color="#ffc163" stop-opacity="0"/></radialGradient>
+    <radialGradient id="ember" cx=".5" cy="1" r=".6"><stop offset="0" stop-color="#ff7a3d" stop-opacity=".55"/><stop offset="1" stop-color="#ff7a3d" stop-opacity="0"/></radialGradient>
+    <g id="amb"><rect x="0" y="0" width="112" height="58" rx="4" fill="#f3efe9"/><path d="M110 14 H136 L152 34 V58 H110Z" fill="#f3efe9"/><path d="M116 19 H133 L145 33 H116Z" fill="#9fc3dd"/><rect x="0" y="34" width="152" height="8" fill="#b3121f"/><rect x="40" y="-6" width="26" height="6" fill="#d42a2a"/><path d="M50 7 h7 v8 h8 v7 h-8 v8 h-7 v-8 h-8 v-7 h8z" fill="#1f5fae"/><circle cx="30" cy="60" r="10" fill="#1d1118"/><circle cx="126" cy="60" r="10" fill="#1d1118"/></g>
+  </defs>
+  <rect class="am-only" width="800" height="260" fill="url(#skyA)"/>
+  <circle class="am-only" cx="560" cy="190" r="120" fill="url(#sun)"/>
+  <circle class="am-only" cx="560" cy="190" r="38" fill="#fff1c9"/>
+  <rect class="pm-only" width="800" height="260" fill="url(#skyP)"/>
+  <g class="pm-only" fill="#fff"><circle cx="90" cy="40" r="1.6"/><circle cx="180" cy="80" r="1.2"/><circle cx="260" cy="30" r="1.8"/><circle cx="380" cy="60" r="1.1"/><circle cx="470" cy="25" r="1.5"/><circle cx="700" cy="50" r="1.3"/><circle cx="740" cy="110" r="1"/><circle cx="330" cy="110" r="1"/></g>
+  <circle class="pm-only" cx="610" cy="70" r="26" fill="#f4f0dc"/><circle class="pm-only" cx="622" cy="62" r="24" fill="#0b1430"/>
+  <rect class="pm-only" y="120" width="800" height="140" fill="url(#ember)"/>
+  <path d="M0 210 Q120 170 240 200 T480 195 T800 185 V260 H0Z" fill="#7a3b3b" opacity=".55"/>
+  <path d="M0 230 Q160 205 330 225 T800 215 V260 H0Z" fill="#3b1f27" opacity=".75"/>
+
+  <g class="fg" data-r="fire fireems" transform="translate(150 132)">
+    <rect x="70" y="-36" width="34" height="132" fill="#2a1b22"/>
+    <rect x="76" y="-28" width="22" height="10" fill="#ffcf7a" opacity=".85"/>
+    <path d="M0 40 L110 10 L220 40 V128 H0Z" fill="#33212a"/>
+    <rect x="22" y="62" width="52" height="66" fill="#b3121f"/><rect x="90" y="62" width="52" height="66" fill="#b3121f"/><rect x="158" y="62" width="44" height="66" fill="#b3121f"/>
+    <g stroke="#7d0c16" stroke-width="2"><path d="M22 78h52M22 94h52M22 110h52M90 78h52M90 94h52M90 110h52M158 78h44M158 94h44M158 110h44"/></g>
+    <rect x="70" y="30" width="80" height="18" fill="#2a1b22"/>
+  </g>
+  <use class="fg" data-r="fireems" href="#amb" transform="translate(420 172)"/>
+  <use class="fg" data-r="ems" href="#amb" transform="translate(240 150) scale(1.3)"/>
+
+  <g class="fg" data-r="le">
+    <rect x="200" y="90" width="5" height="150" fill="#2a1b22"/><path d="M205 92 H240 V98 H205Z" fill="#2a1b22"/><path d="M228 98 L252 98 L240 108Z" fill="#ffcf7a"/>
+    <g transform="translate(290 170) scale(1.1)">
+      <path d="M0 40 Q0 28 14 26 L40 24 L58 6 H112 L134 24 L160 28 Q172 30 172 42 V54 H0Z" fill="#1c2233"/>
+      <path d="M62 10 H86 V24 H48Z M90 10 H110 L128 24 H90Z" fill="#9fc3dd"/>
+      <rect x="0" y="34" width="172" height="8" fill="#f3efe9"/>
+      <rect x="70" y="0" width="16" height="6" fill="#d42a2a"/><rect x="86" y="0" width="16" height="6" fill="#2a5bd4"/>
+      <circle cx="36" cy="56" r="11" fill="#0b0b10"/><circle cx="136" cy="56" r="11" fill="#0b0b10"/>
+    </g>
+  </g>
+
+  <g class="fg" data-r="mil">
+    <rect x="240" y="80" width="4" height="162" fill="#2a1b22"/>
+    <g transform="translate(244 84)"><rect width="90" height="56" fill="#b3121f"/><g fill="#f3efe9"><rect y="8" width="90" height="8"/><rect y="24" width="90" height="8"/><rect y="40" width="90" height="8"/></g><rect width="38" height="30" fill="#1f3a7a"/></g>
+    <path d="M360 242 L412 188 L464 242Z" fill="#4a5232"/><path d="M402 242 L412 214 L422 242Z" fill="#232715"/>
+    <path d="M452 242 L508 184 L564 242Z" fill="#3e452b"/><path d="M498 242 L508 212 L518 242Z" fill="#1c2012"/>
+  </g>
+
+  <g class="fg" data-r="hosp" transform="translate(200 120)">
+    <rect width="230" height="122" fill="#33212a"/><rect x="85" y="-22" width="60" height="22" fill="#33212a"/>
+    <rect x="111" y="-19" width="8" height="16" fill="#e03a3a"/><rect x="107" y="-15" width="16" height="8" fill="#e03a3a"/>
+    <g fill="#ffcf7a" opacity=".85"><rect x="14" y="16" width="18" height="16"/><rect x="44" y="16" width="18" height="16"/><rect x="74" y="16" width="18" height="16"/><rect x="138" y="16" width="18" height="16"/><rect x="168" y="16" width="18" height="16"/><rect x="198" y="16" width="18" height="16"/><rect x="14" y="48" width="18" height="16"/><rect x="44" y="48" width="18" height="16"/><rect x="74" y="48" width="18" height="16"/><rect x="138" y="48" width="18" height="16"/><rect x="168" y="48" width="18" height="16"/><rect x="198" y="48" width="18" height="16"/></g>
+    <rect x="92" y="84" width="46" height="38" fill="#9fc3dd" opacity=".75"/>
+  </g>
+
+  <g class="fg" data-r="fam" transform="translate(250 140)">
+    <rect x="130" y="8" width="14" height="28" fill="#2a1b22"/>
+    <path d="M0 50 L90 0 L180 50Z" fill="#2a1b22"/><rect x="12" y="50" width="156" height="52" fill="#33212a"/>
+    <rect x="30" y="62" width="26" height="22" fill="#ffcf7a"/><rect x="124" y="62" width="26" height="22" fill="#ffcf7a"/>
+    <rect x="78" y="64" width="24" height="38" fill="#5a3a40"/><circle cx="110" cy="70" r="4" fill="#ffe08a"/>
+  </g>
+  <path d="M0 242 H800 V260 H0Z" fill="#1d1118"/>
+</svg>
+<div class="day" id="dayLbl"></div>
+</div>
+</div>
+
+<style>
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,30px);margin-top:14px}
+.tag{display:inline-block;font:600 13px Barlow,sans-serif;color:var(--acc);border:1px solid var(--acc);border-radius:99px;padding:2px 10px}
+.verse{font:400 clamp(21px,4.4vw,27px)/1.42 Literata,Georgia,serif;margin:12px 0 6px}
+.ref{font:600 16px Barlow,sans-serif;color:var(--soft)}
+.sec{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.sec h2{font-size:22px;color:var(--acc);margin-bottom:6px}
+.prayer{font:italic 400 17px/1.65 Literata,Georgia,serif}
+.amen{font-weight:600;font-style:normal}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.row .grow{flex:1 1 120px}
+.toast{min-height:22px;color:var(--soft);font-size:14px;margin-top:8px}
+</style>
+<div class="wrap">
+<article class="card" aria-live="polite">
+  <span class="tag" id="tTag"></span>
+  <p class="verse" id="tVerse"></p>
+  <div class="ref" id="tRef"></div>
+  <div class="sec"><h2 id="tNH">On the line</h2><p id="tNote" style="margin:0"></p></div>
+  <div class="sec"><h2 id="tPH"></h2><p class="prayer" id="tPrayer"></p></div>
+  <div class="row">
+    <button id="prev" aria-label="Previous day">‹ Prev</button>
+    <button id="today" class="grow">Today</button>
+    <button id="next" aria-label="Next day">Next ›</button>
+  </div>
+  <div class="row">
+    <button id="save" class="grow">Save verse</button>
+    <button id="copy" class="grow">Copy verse + prayer</button>
+  </div>
+  <div class="toast" id="toast"></div>
+</article>
+</div>
+
+<style>
+.quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.quick button{min-height:64px;text-align:left;padding:10px 14px;line-height:1.2}
+.quick b{display:block;font:700 20px "Barlow Condensed",sans-serif}
+.quick span{font-size:14px;color:var(--soft);font-weight:500}
+dialog{border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);max-width:min(560px,92vw);padding:24px}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+dialog h2{font-size:28px;margin-bottom:8px}
+</style>
+<div class="wrap">
+<div class="quick">
+  <button id="qBefore"><b id="qbH">Before the call</b><span id="qbS">Ten seconds on the way out</span></button>
+  <button id="qAfter"><b id="qaH">After a hard call</b><span id="qaS">For when it stays with you</span></button>
+</div>
+</div>
+<style>
+.refl h3{font-size:clamp(26px,5vw,32px);margin:10px 0 8px}
+.refl p{margin:0 0 10px}
+.ask{background:var(--chip);border-radius:12px;padding:12px 14px}
+.ask b{color:var(--acc)}
+</style>
+<div class="wrap">
+<article class="card refl">
+  <span class="tag">Daily reflection</span>
+  <h3 id="rT"></h3>
+  <p id="rB"></p>
+  <p class="ask"><b>Sit with this:</b> <span id="rQ"></span></p>
+</article>
+</div>
+<dialog id="dlg"><h2 id="dH"></h2><p class="prayer" id="dP"></p><p class="ref" id="dV"></p><button id="dClose">Close</button></dialog>
+
+<style>
+.lib h2.big{font-size:30px;margin:30px 0 4px}
+.lib p.lead{color:var(--soft);margin:0 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chips button[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
+.vl{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.vl li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.vl q{display:block;font:400 17px/1.5 Literata,Georgia,serif;quotes:none}
+.vl .meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;flex-wrap:wrap}
+.vl .meta span{font-weight:600;color:var(--soft)}
+.vl .meta button{min-height:40px;font-size:14px;padding:0 12px}
+.empty{color:var(--soft);font-style:italic}
+</style>
+<style>
+.talk h2.big{font-size:30px;margin:30px 0 4px}
+.talk p.lead{color:var(--soft);margin:0 0 12px}
+.talk select{width:100%}
+.talk h3{font-size:20px;color:var(--acc);margin:18px 0 6px}
+.talk .when{color:var(--soft);margin:8px 0 0}
+.talk blockquote{margin:0;padding:14px 16px;border-left:4px solid var(--acc);background:var(--chip);border-radius:0 12px 12px 0;font:400 17px/1.6 Literata,Georgia,serif}
+.talk ul{margin:0;padding-left:20px}
+.talk li{margin:4px 0}
+.talk .no li::marker{content:"✕  ";color:var(--acc)}
+.talk .tv{font:400 17px/1.55 Literata,Georgia,serif;margin:0}
+</style>
+<section class="wrap talk">
+  <h2 class="big">Talking to your people</h2>
+  <p class="lead">Talking points for leaders, chaplains and peers after a hard call, a loss or a funeral. Fill in the parts in parentheses and make the words your own.</p>
+  <select id="topic" aria-label="Choose a situation"></select>
+  <article class="card" style="margin-top:12px">
+    <p class="when" id="kW" style="margin-top:0"></p>
+    <h3>What you might say</h3>
+    <blockquote id="kS"></blockquote>
+    <h3>Key points</h3>
+    <ul id="kP"></ul>
+    <h3>Avoid</h3>
+    <ul class="no" id="kA"></ul>
+    <h3>Scripture to read</h3>
+    <p class="tv" id="kV"></p>
+    <h3>Close in prayer</h3>
+    <p class="prayer" id="kR"></p>
+    <div class="row"><button id="kCopy" class="grow">Copy talking points</button></div>
+    <div class="toast" id="kToast"></div>
+  </article>
+</section>
+
+<section class="wrap lib">
+  <h2 class="big">Verse library</h2>
+  <p class="lead">Every verse in the rotation, sorted by what you're carrying.</p>
+  <div class="chips" id="chips"></div>
+  <ul class="vl" id="vl"></ul>
+  <h2 class="big">Saved</h2>
+  <p class="lead">Verses you've kept, stored on this device only.</p>
+  <ul class="vl" id="sl"></ul>
+</section>
+
+<style>
+.help{margin:34px 0 0;background:var(--acc);color:#fff;padding:26px 0 30px}
+.help h2{font-size:30px}
+.help p{margin:6px 0 14px;max-width:60ch}
+.lines{display:grid;gap:10px}
+.lines a{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:rgba(0,0,0,.18);color:#fff;text-decoration:none;border-radius:12px;padding:12px 16px;min-height:52px}
+.lines b{font:700 20px "Barlow Condensed",sans-serif}
+.lines span{font-weight:600;white-space:nowrap}
+footer{padding:18px 0 40px;color:var(--soft);font-size:14px}
+</style>
+<section class="help">
+  <div class="wrap">
+    <h2>You don't carry it alone</h2>
+    <p id="helpP"></p>
+    <div class="lines" id="lines"></div>
+  </div>
+</section>
+<div class="wrap"><footer>Scripture from the King James Version and the World English Bible (both public domain; WEB shown with “the LORD” for the divine name). Prayers and reflections are original to this app. In an emergency, call 911.</footer></div>
+
+<script>
+{
+const ROLES={
+ fire:{sub:'for the fire service',work:'shift',event:'call',start:'before the first tone drops',danger:'a smoke-filled hallway',mteam:'my crew',yteam:'your crew',buddy:'your crew',safe:'on the road and on the fireground',back:'on the fireground',before:'Before the call',scene:'fire',emb:'F',lines:['l988','fems','badge']},
+ fireems:{sub:'for fire and EMS',work:'shift',event:'call',start:'before the first tone drops',danger:'a smoke-filled hallway or a cardiac arrest on a bathroom floor',mteam:'my crew',yteam:'your crew',buddy:'your crew',safe:'on the road, on the fireground and on every scene',back:'on the last call',before:'Before the call',emb:'F',lines:['l988','fems','badge']},
+ ems:{sub:'for EMS',work:'shift',event:'call',start:'before the first call comes in',danger:'a cardiac arrest on a bathroom floor',mteam:'my partner',yteam:'your partner',buddy:'your partner',safe:'on the road and on every scene',back:'on the last call',before:'Before the call',emb:'C',lines:['l988','fems','badge']},
+ le:{sub:'for law enforcement',work:'shift',event:'call',start:'before I go out on patrol',danger:'a dark doorway on a domestic call',mteam:'my fellow officers',yteam:'your fellow officers',buddy:'your partner',safe:'on every stop and every call',back:'on the street',before:'Before the call',emb:'C',lines:['l988','cop','badge']},
+ mil:{sub:'for those who serve in uniform',work:'duty day',event:'mission',start:'before the day’s orders come',danger:'a road far from home',mteam:'my unit',yteam:'your unit',buddy:'your battle buddy',safe:'wherever we are sent',back:'on the mission',before:'Before the mission',emb:'C',lines:['vcl','vtext','mos'],tail:'A chaplain or a Military and Family Life Counselor is a good place to start too.'},
+ hosp:{sub:'for hospital and healthcare workers',work:'shift',event:'case',start:'before the first page',danger:'a trauma bay at 3 a.m.',mteam:'my team',yteam:'your team',buddy:'a coworker you trust',safe:'and keep every patient safe in our care',back:'at the bedside',before:'Before the shift',emb:'C',lines:['l988','safe','psl','home']},
+ fam:{sub:'for the families who wait at home',fam:true,work:'shift',event:'call',emb:'C',lines:['l988','home','fems2','cop2','mos2']}
+};
+const LINES={
+ l988:['988 Suicide & Crisis Lifeline','Call or text 988','tel:988'],
+ fems:['Fire/EMS Helpline (NVFC)','1-888-731-3473','tel:18887313473'],
+ fems2:['Fire/EMS Helpline, for fire and EMS families','1-888-731-3473','tel:18887313473'],
+ badge:['Crisis Text Line for responders','Text BADGE to 741741','sms:741741'],
+ cop:['COPLINE, answered by retired officers','1-800-267-5463','tel:18002675463'],
+ cop2:['COPLINE, for officer families','1-800-267-5463','tel:18002675463'],
+ vcl:['Veterans & Military Crisis Line','Dial 988, then press 1','tel:988'],
+ vtext:['Military Crisis Line by text','Text 838255','sms:838255'],
+ mos:['Military OneSource, 24/7','1-800-342-9647','tel:18003429647'],
+ mos2:['Military OneSource, for military families','1-800-342-9647','tel:18003429647'],
+ safe:['Safe Call Now, for healthcare workers','1-206-459-3020','tel:12064593020'],
+ psl:['Physician Support Line','1-888-409-0141','tel:18884090141'],
+ home:['Crisis Text Line','Text HOME to 741741','sms:741741']
+};
+const V=[
+{s:'am',th:'Toughness',r:'Joshua 1:9',t:'Haven’t I commanded you? Be strong and courageous. Don’t be afraid. Don’t be dismayed, for the LORD your God is with you wherever you go.',n:'Wherever you go includes {danger}. You are not facing it alone.',f:'Wherever they go today, God goes too. And wherever you are while you wait, He is with you as well.'},
+{s:'am',th:'Toughness',r:'Isaiah 41:10',t:'Don’t you be afraid, for I am with you. Don’t be dismayed, for I am your God. I will strengthen you. Yes, I will help you. Yes, I will uphold you with the right hand of my righteousness.',n:'Strength for this {work} isn’t something you have to manufacture alone. It’s offered. Take it.',f:'You carry a quiet kind of strain: the waiting, the not knowing. Strength is offered to you too.'},
+{s:'am',th:'Toughness',r:'Isaiah 43:2',t:'When you pass through the waters, I will be with you, and through the rivers, they will not overflow you. When you walk through the fire, you will not be burned, and flame will not scorch you.',n:'Some days you walk straight into someone else’s flood or fire. The promise isn’t that you’ll never go through it. It’s that you won’t go through it alone.',f:'They walk into other people’s emergencies. You walk through the waters of worry. Neither of you goes alone.'},
+{s:'am',th:'Toughness',r:'Philippians 4:13',t:'I can do all things through Christ, who strengthens me.',n:'Paul wrote this from prison, not a gym. Real toughness is endurance with a source behind it.',f:'Holding a home together around unpredictable schedules takes real endurance. Draw on strength that isn’t only yours.'},
+{s:'am',th:'Toughness',r:'2 Timothy 1:7',t:'For God didn’t give us a spirit of fear, but of power, love, and self-control.',n:'Power to act, love for the people you serve, and self-control when everything around you is chaos. That’s the job description.',f:'Fear for someone you love is natural. Power, love and self-control are offered in its place.'},
+{s:'am',th:'Hopelessness',r:'Lamentations 3:22–23',t:'It is because of the LORD’s loving kindnesses that we are not consumed, because his compassion doesn’t fail. They are new every morning. Great is your faithfulness.',n:'Yesterday’s {work} doesn’t get the last word. Mercy reports for duty fresh every morning.',f:'Whatever was said or left unsaid yesterday, mercy is new this morning, for both of you.'},
+{s:'am',th:'Toughness',r:'Isaiah 40:31',t:'But those who wait for the LORD will renew their strength. They will mount up with wings like eagles. They will run, and not be weary. They will walk, and not faint.',n:'Long days run on reserves. This is where you refill the tank, {start}.',f:'Missed dinners, holidays apart, nights awake. Ask for renewed strength for the long haul.'},
+{s:'am',th:'Toughness',r:'Deuteronomy 31:6',t:'Be strong and courageous. Don’t be afraid or scared of them; for the LORD your God himself is who goes with you. He will not fail you nor forsake you.',n:'Courage isn’t the absence of fear. It’s moving forward because of who is moving with you.',f:'The One who goes with them goes with you. He won’t fail either of you.'},
+{s:'am',th:'Toughness',r:'Isaiah 6:8',t:'I heard the Lord’s voice, saying, “Whom shall I send, and who will go for us?” Then I said, “Here I am. Send me!”',n:'Every one of us raised a hand to answer this kind of call. Remember why you said yes.',f:'Their yes to serving was your yes too. That sacrifice is seen.'},
+{s:'am',th:'Toughness',r:'Galatians 6:9',t:'Let’s not be weary in doing good, for we will reap in due season, if we don’t give up.',n:'The thankless hours and the people who never say thanks still count. Doing good is never wasted.',f:'Keeping the home steady is doing good. It counts, even when nobody notices.'},
+{s:'am',th:'Stress',r:'Psalm 46:1',t:'God is our refuge and strength, a very present help in trouble.',n:'“Very present.” Not on the way. Already there.',f:'“Very present.” Present where they are, and present at your kitchen table.'},
+{s:'am',th:'Hopelessness',r:'2 Corinthians 4:8–9',t:'We are pressed on every side, yet not crushed; perplexed, yet not to despair; pursued, yet not forsaken; struck down, yet not destroyed.',n:'Pressed but not crushed is an honest description of this work. Name the pressure, and hold on to the “yet not.”',f:'Loving someone in this work presses on you too. Hold on to the “yet not.”'},
+{s:'am',th:'Toughness',r:'John 15:13',t:'Greater love has no one than this, that someone lay down his life for his friends.',n:'You signed up to put yourself on the line for strangers. You are loved by Someone who already did it for you.',f:'The one you love risks a lot for strangers. They, and you, are loved by Someone who gave everything.'},
+{s:'am',th:'Stress',r:'Psalm 121:7–8',t:'The LORD will keep you from all evil. He will keep your soul. The LORD will keep your going out and your coming in, from this time forward, and forever more.',n:'Every {work} is a going out and a coming in. Pray it on your way out the door.',f:'Pray this over them as they head out the door, and again when they come home.'},
+{s:'pm',th:'Stress',r:'Psalm 4:8',t:'In peace I will both lay myself down and sleep, for you, the LORD alone, make me live in safety.',n:'Rest after a hard {work} can be light and broken. Ask for peace in whatever rest you get.',f:'Sleeping while they’re on duty is hard. Ask for peace in the rest you get.'},
+{s:'pm',th:'Stress',r:'Matthew 11:28–30',t:'Come to me, all you who labor and are heavily burdened, and I will give you rest. Take my yoke upon you, and learn from me, for I am gentle and lowly in heart; and you will find rest for your souls. For my yoke is easy, and my burden is light.',n:'You’ve carried other people’s worst days. Tonight, hand something over.',f:'You carry their stress, the household and your own load. Hand something over tonight.'},
+{s:'pm',th:'Stress',r:'Philippians 4:6–7',t:'In nothing be anxious, but in everything, by prayer and petition with thanksgiving, let your requests be made known to God. And the peace of God, which surpasses all understanding, will guard your hearts and your thoughts in Christ Jesus.',n:'The {event}s that replay at night need a guard on the door. Name them in prayer and let peace stand watch.',f:'When your mind fills with what-ifs, name them in prayer and let peace stand guard.'},
+{s:'pm',th:'Hopelessness',r:'Psalm 34:18',t:'The LORD is near to those who have a broken heart, and saves those who have a crushed spirit.',n:'If tonight you feel crushed, that is exactly where God draws nearest. You are not too far gone.',f:'If tonight you feel crushed, that is exactly where God draws nearest.'},
+{s:'pm',th:'Hopelessness',r:'Psalm 42:11',t:'Why are you in despair, my soul? Why are you disturbed within me? Hope in God! For I shall still praise him, the saving help of my countenance, and my God.',n:'The psalmist argues with his own despair. You can too. Feelings are real, but they don’t get to write the final report.',f:'You can argue with your own despair too. It doesn’t get the last word.'},
+{s:'pm',th:'Hopelessness',r:'Romans 15:13',t:'Now may the God of hope fill you with all joy and peace in believing, that you may abound in hope, in the power of the Holy Spirit.',n:'When your own hope is empty, ask to be filled from His.',f:'When your hope runs low, ask to be filled from His.'},
+{s:'pm',th:'Hopelessness',r:'Jeremiah 29:11',t:'“For I know the thoughts that I think toward you,” says the LORD, “thoughts of peace, and not of evil, to give you hope and a future.”',n:'You have a future past this season, past this {work}, past this {event}.',f:'Your family has a future past this hard season.'},
+{s:'pm',th:'Stress',r:'John 14:27',t:'Peace I leave with you. My peace I give to you; not as the world gives, I give to you. Don’t let your heart be troubled, neither let it be fearful.',n:'The world’s peace is a quiet {work}. His peace holds even when everything breaks loose at 0300.',f:'The world’s peace is a quiet phone. His peace holds even when it rings.'},
+{s:'pm',th:'Stress',r:'1 Peter 5:7',t:'casting all your worries on him, because he cares for you.',n:'Cast is a hard throw, not a gentle set-down. Throw it. He can take the weight.',f:'Cast is a hard throw. Throw your worry hard. He can catch it.'},
+{s:'pm',th:'Hopelessness',r:'Psalm 147:3',t:'He heals the broken in heart, and binds up their wounds.',n:'You spend your days taking care of other people. Tonight, let yourself be cared for.',f:'Loving someone in this work can leave wounds too. Let yours be tended.'},
+{s:'pm',th:'Stress',r:'Psalm 23:4',t:'Even though I walk through the valley of the shadow of death, I will fear no evil, for you are with me. Your rod and your staff, they comfort me.',n:'This work walks you through that valley more than most. Walk through it. Don’t set up camp there.',f:'When they come home carrying darkness, you don’t have to walk into that valley alone.'},
+{s:'pm',th:'Hopelessness',r:'Romans 8:38–39',t:'For I am persuaded that neither death, nor life, nor angels, nor principalities, nor things present, nor things to come, nor powers, nor height, nor depth, nor any other created thing will be able to separate us from God’s love which is in Christ Jesus our Lord.',n:'Not the {event} you couldn’t fix. Not the outcome you can’t shake. Nothing separates you.',f:'Not the distance between you, not the worry, not what they’ve seen. Nothing separates you from His love.'},
+{s:'pm',th:'Hopelessness',r:'Ecclesiastes 4:9–10',t:'Two are better than one, because they have a good reward for their labor. For if they fall, the one will lift up his fellow; but woe to him who is alone when he falls, and doesn’t have another to lift him up.',n:'You don’t go in alone. Don’t carry the aftermath alone either. Call {buddy}.',f:'You need people who lift you up too. Call a friend or another family who understands.'},
+{s:'pm',th:'Stress',r:'Galatians 6:2',t:'Bear one another’s burdens, and so fulfill the law of Christ.',n:'Check on {yteam} tonight. And let them check on you.',f:'Bear each other’s burdens at home, and let others bear some of yours.'},
+{s:'pm',th:'Stress',r:'Psalm 3:5',t:'I laid myself down and slept. I awakened; for the LORD sustains me.',n:'Whether you get four hours or eight, you are sustained between the {event}s.',f:'Whether you slept or lay awake waiting, you are sustained.'},
+{s:'pm',th:'Stress',r:'Proverbs 3:24',t:'When you lie down, you will not be afraid. Yes, you will lie down, and your sleep will be sweet.',n:'Ask for sweet sleep tonight, and for the images of the day to stay out of your dreams.',f:'Ask for sweet sleep, and for your mind to rest from worry.'},
+{s:'pm',th:'Hopelessness',r:'Psalm 30:5',t:'Weeping may stay for the night, but joy comes in the morning.',n:'Some nights are long. Morning still comes.',f:'Some nights are long. Morning still comes.'},
+{s:'pm',th:'Stress',r:'Psalm 91:1–2',t:'He who dwells in the secret place of the Most High will rest in the shadow of the Almighty. I will say of the LORD, “He is my refuge and my fortress; my God, in whom I trust.”',n:'A fortress you don’t have to defend yourself. Rest inside it.',f:'Rest in a fortress you don’t have to defend alone.'}
+];
+const P={
+ am:['Lord, {start}, I give you this {work}. Steady my hands, clear my head, and make me brave when it counts. Watch over {mteam} and bring every one of us home. Let me treat every person I meet with dignity, as if they were my own.',
+  'God, I don’t know what this {work} holds, but you do. Give me courage to step in and wisdom to know when to step back. Guard {mteam} as closely as my own life. Make me calm in the chaos so others can find calm in me.',
+  'Father, renew my strength this morning. Where yesterday left me tired or doubtful, give me fresh mercy. Help me stay sharp on the routine and steady in the hardest moments. Keep me ready.',
+  'Lord, make me tough in the right ways: strong in body, steady in mind, soft enough in heart to still care. Keep pride and shortcuts out of my work. When I am afraid, let me remember you go first.',
+  'God of every {work}, thank you for the privilege of serving. Let me be someone people are glad to see on the worst day of their lives. Protect my family while I’m away, and bring me home to them.',
+  'Lord, I bring you the stress I’m already carrying into this day. Don’t let it make me careless or short with the people around me. Give me patience with the people I serve, loyalty to {mteam}, and courage under load.',
+  'Father, send me where I’m needed today. Keep us safe {safe}. Help me lead well, follow well, and speak up when something isn’t right. Be my strength when mine runs out.'],
+ pm:['Lord, this {work} is ending and I lay it down. Every {event} I carried today, I hand to you. Where I did well, thank you. Where I fell short, forgive me and teach me. Quiet my mind and give me real rest tonight.',
+  'God, some of what I saw today is still with me. Guard my thoughts and my sleep. Comfort the families we met on their hardest day. Give me the courage to talk about it instead of burying it.',
+  'Father, when hope feels thin, remind me I am not alone and not finished. Hold me through the dark hours. If I am struggling, give me the strength to reach out to someone tonight.',
+  'Lord, thank you for bringing {mteam} home. Watch over those still on duty tonight. Let me be present with my family, not still {back} in my head.',
+  'God, I release the outcomes I could not control. I did what I could with what I had. Let your peace stand guard over my heart, and let morning find me renewed.',
+  'Lord, where anger, numbness or fear has built up in me, soften it. Heal what this work has worn down. Give me sweet sleep, and wake me ready if I’m called.',
+  'Father, you are my refuge. Tonight I rest in your shadow, not in my own strength. Keep my home and everyone I serve with safe until morning.'],
+ fam_am:['Lord, as my loved one heads out today, go with them. Keep them safe, keep them sharp, and bring them home to us. Give me peace while I wait.',
+  'God, give me strength for the days I hold everything together at home. Help me be patient, present and kind, even when I’m tired of doing it alone.',
+  'Father, guard their body, their mind and their heart today. Let them see your goodness, even in the hard places their work takes them.',
+  'Lord, help me give my worry to you instead of carrying it all day. When fear rises, remind me that you are with them where I cannot be.',
+  'God, bless our children and our home. Help us honor the sacrifice this work asks of our family without letting it take more than it should.',
+  'Lord, give me wisdom to know when to ask about their day and when to just be there. Make our home a place where they can set the weight down.',
+  'Father, thank you for the one I love and the good they do. Protect them, protect the people they serve with, and keep our family close to you and to each other.'],
+ fam_pm:['Lord, thank you for today. If they are home, thank you. If they’re still out there, keep them safe through the night. Let me rest knowing you never sleep.',
+  'God, quiet the what-ifs in my mind. Guard my heart and my thoughts, and give me sweet sleep.',
+  'Father, if they came home carrying something heavy, help me love them well. Give them the courage to talk and give me the patience to listen.',
+  'Lord, where loneliness crept in today, fill it. Remind me I am seen and not forgotten.',
+  'God, forgive me where I was short or anxious today. Renew my strength for tomorrow.',
+  'Lord, heal what this life has worn down in our family. Draw us closer, not further apart.',
+  'Father, you are our refuge. Keep my loved one, our home and our family safe until morning.']
+};
+const K={
+'Joshua 1:9':'Have not I commanded thee? Be strong and of a good courage; be not afraid, neither be thou dismayed: for the LORD thy God is with thee whithersoever thou goest.',
+'Isaiah 41:10':'Fear thou not; for I am with thee: be not dismayed; for I am thy God: I will strengthen thee; yea, I will help thee; yea, I will uphold thee with the right hand of my righteousness.',
+'Isaiah 43:2':'When thou passest through the waters, I will be with thee; and through the rivers, they shall not overflow thee: when thou walkest through the fire, thou shalt not be burned; neither shall the flame kindle upon thee.',
+'Philippians 4:13':'I can do all things through Christ which strengtheneth me.',
+'2 Timothy 1:7':'For God hath not given us the spirit of fear; but of power, and of love, and of a sound mind.',
+'Lamentations 3:22–23':'It is of the LORD’s mercies that we are not consumed, because his compassions fail not. They are new every morning: great is thy faithfulness.',
+'Isaiah 40:31':'But they that wait upon the LORD shall renew their strength; they shall mount up with wings as eagles; they shall run, and not be weary; and they shall walk, and not faint.',
+'Deuteronomy 31:6':'Be strong and of a good courage, fear not, nor be afraid of them: for the LORD thy God, he it is that doth go with thee; he will not fail thee, nor forsake thee.',
+'Isaiah 6:8':'Also I heard the voice of the Lord, saying, Whom shall I send, and who will go for us? Then said I, Here am I; send me.',
+'Galatians 6:9':'And let us not be weary in well doing: for in due season we shall reap, if we faint not.',
+'Psalm 46:1':'God is our refuge and strength, a very present help in trouble.',
+'2 Corinthians 4:8–9':'We are troubled on every side, yet not distressed; we are perplexed, but not in despair; persecuted, but not forsaken; cast down, but not destroyed.',
+'John 15:13':'Greater love hath no man than this, that a man lay down his life for his friends.',
+'Psalm 121:7–8':'The LORD shall preserve thee from all evil: he shall preserve thy soul. The LORD shall preserve thy going out and thy coming in from this time forth, and even for evermore.',
+'Psalm 4:8':'I will both lay me down in peace, and sleep: for thou, LORD, only makest me dwell in safety.',
+'Matthew 11:28–30':'Come unto me, all ye that labour and are heavy laden, and I will give you rest. Take my yoke upon you, and learn of me; for I am meek and lowly in heart: and ye shall find rest unto your souls. For my yoke is easy, and my burden is light.',
+'Philippians 4:6–7':'Be careful for nothing; but in every thing by prayer and supplication with thanksgiving let your requests be made known unto God. And the peace of God, which passeth all understanding, shall keep your hearts and minds through Christ Jesus.',
+'Psalm 34:18':'The LORD is nigh unto them that are of a broken heart; and saveth such as be of a contrite spirit.',
+'Psalm 42:11':'Why art thou cast down, O my soul? and why art thou disquieted within me? hope thou in God: for I shall yet praise him, who is the health of my countenance, and my God.',
+'Romans 15:13':'Now the God of hope fill you with all joy and peace in believing, that ye may abound in hope, through the power of the Holy Ghost.',
+'Jeremiah 29:11':'For I know the thoughts that I think toward you, saith the LORD, thoughts of peace, and not of evil, to give you an expected end.',
+'John 14:27':'Peace I leave with you, my peace I give unto you: not as the world giveth, give I unto you. Let not your heart be troubled, neither let it be afraid.',
+'1 Peter 5:7':'Casting all your care upon him; for he careth for you.',
+'Psalm 147:3':'He healeth the broken in heart, and bindeth up their wounds.',
+'Psalm 23:4':'Yea, though I walk through the valley of the shadow of death, I will fear no evil: for thou art with me; thy rod and thy staff they comfort me.',
+'Romans 8:38–39':'For I am persuaded, that neither death, nor life, nor angels, nor principalities, nor powers, nor things present, nor things to come, nor height, nor depth, nor any other creature, shall be able to separate us from the love of God, which is in Christ Jesus our Lord.',
+'Ecclesiastes 4:9–10':'Two are better than one; because they have a good reward for their labour. For if they fall, the one will lift up his fellow: but woe to him that is alone when he falleth; for he hath not another to help him up.',
+'Galatians 6:2':'Bear ye one another’s burdens, and so fulfil the law of Christ.',
+'Psalm 3:5':'I laid me down and slept; I awaked; for the LORD sustained me.',
+'Proverbs 3:24':'When thou liest down, thou shalt not be afraid: yea, thou shalt lie down, and thy sleep shall be sweet.',
+'Psalm 30:5':'Weeping may endure for a night, but joy cometh in the morning.',
+'Psalm 91:1–2':'He that dwelleth in the secret place of the most High shall abide under the shadow of the Almighty. I will say of the LORD, He is my refuge and my fortress: my God; in him will I trust.'
+};
+V.forEach(v=>v.k=K[v.r]);
+const QW={bS:'Ten seconds on the way out',aH:'After a hard {event}',aS:'For when it stays with you',
+ b:['Lord, go before us. Keep us safe, keep us sharp, and let us bring help and hope. Bring us all home.',
+  'God, steady my hands and clear my head. Let me see what needs to be seen and do what needs to be done.',
+  'Father, whatever is waiting for us, you are already there. Make us calm, careful and quick.',
+  'Lord, protect {mteam}. Give us one mind and one purpose, and bring every one of us back.',
+  'God, let me be the help someone is praying for right now. Give me courage and compassion in equal measure.',
+  'Lord, keep fear from freezing me and pride from rushing me. Guide every decision on this {event}.',
+  'Father, into your hands I place this {event}, the people we are going to and the people going with me.'],
+ a:['God, I can’t unsee what I saw. Hold the people we couldn’t save and the families left behind. Hold me too. I bring you the images, the sounds and the questions. Don’t let me carry this alone or in silence. Give me the courage to talk to {mteam}, a chaplain or someone who understands.',
+  'Lord, I did what I could, and it still hurts. Take what I can’t carry tonight. Hold the family whose life changed today, and hold me too.',
+  'God, the images won’t leave. Guard my mind. Give me rest, and give me the courage to tell someone how I’m really doing.',
+  'Father, I’m angry, tired and empty. You can handle all of it. Meet me here, and don’t let me go numb or go quiet.',
+  'Lord, comfort the ones who grieve tonight because of this {event}. Bless everyone who stood in it with me. Let none of us carry it alone.',
+  'God, where I keep asking “what if,” give me peace. Where I made a mistake, give me grace and a way to learn. Where nothing could be done, help me accept it.',
+  'Lord, I bring you what I saw, heard and smelled today. Wash it from my mind as I rest. Remind me that this {event} does not define me, and that you are near.']};
+const QF={bH:'When they head out',bS:'Ten seconds at the door',aH:'When they come home carrying it',aS:'For when the job comes home',
+ b:['Lord, go with them. Keep them safe, keep them sharp, and bring them home to us.',
+  'God, cover them with your protection from the moment they leave until they walk back in.',
+  'Father, give them a clear mind and steady hands today, and give me peace while I wait.',
+  'Lord, put good people beside them and keep watch over every one of them.',
+  'God, wherever this day takes them, let them feel your presence and know they are loved.',
+  'Lord, I trust you with the one I can’t protect myself. Bring them home.',
+  'Father, bless their going out and their coming in, today and every day.'],
+ a:['God, the one I love came home heavy today. Help me be a safe place, not more pressure. Give them people who understand, and give me wisdom to know how to help. Hold us both.',
+  'Lord, they’re quiet tonight. Give me patience to wait and wisdom to know when to ask.',
+  'God, help me listen without trying to fix it. Help them find the words, or the rest, they need.',
+  'Father, heal what they saw today. Keep it from building walls between us.',
+  'Lord, if they won’t talk to me, give them someone they will talk to.',
+  'God, I feel the weight too. Carry us both tonight.',
+  'Lord, thank you that they came home. Help us take care of each other.']};
+const VB=['Psalm 121:7–8','Joshua 1:9','Isaiah 41:10','Deuteronomy 31:6','Psalm 46:1','Isaiah 43:2','2 Timothy 1:7'];
+const VA=['Psalm 34:18','Psalm 147:3','Matthew 11:28–30','Psalm 23:4','Romans 8:38–39','Psalm 42:11','Ecclesiastes 4:9–10'];
+const RW=[
+ ['Strength isn’t silence','The toughest people in this work aren’t the ones who never feel it. They’re the ones who feel it, name it and keep going without letting it rot inside. When Elijah ran into the wilderness and told God he was done, God didn’t lecture him. He gave him food, sleep and a gentle voice (1 Kings 19).','What are you carrying that you haven’t said out loud to anyone?'],
+ ['Rest is part of readiness','You check your gear before every {work}. Sleep, rest and time away are maintenance on the most important tool you bring. Even Jesus withdrew to quiet places to pray (Luke 5:16).','When did you last truly rest, and what would it take to do it this week?'],
+ ['You can’t save everyone','Some outcomes were decided before you ever arrived. Doing your best with what you had is faithfulness, even when the result breaks your heart.','Is there a {event} you keep replaying that you need to hand over to God?'],
+ ['The people beside you are a gift','Two are better than one. The people you serve with are often how God answers a prayer for help. Let them in, and be that for them.','Who around you could use a check-in this week?'],
+ ['Small faithfulness counts','Most of this work isn’t heroic. It’s showing up, being kind at 3 a.m., and doing the routine things right. That’s where character is built.','Where can you be faithful in something small today?'],
+ ['Home deserves your best too','It’s easy to give everything to the job and bring home whatever is left. The people waiting for you need the best of you, not just the rest of you.','What is one thing you can do to be fully present at home this week?'],
+ ['Hope is a decision','Hopelessness says this is how it will always be. Scripture keeps saying morning comes. Some days hope is simply choosing the next right step.','What is one next right step you can take today?'],
+ ['Warning lights aren’t weakness','A short fuse, going numb, drinking more, sleeping less. These are warning lights on the dash. Pay attention before the engine fails, and get it checked.','Which warning light is on for you right now?'],
+ ['Forgiveness travels light','Grudges against a coworker, a supervisor or yourself are extra weight on an already heavy load. Grace makes the load lighter.','Who do you need to forgive, maybe even yourself?'],
+ ['Remember why you said yes','At some point you decided to run toward trouble so others wouldn’t face it alone. That purpose still matters, even on the days it doesn’t feel like it.','What first called you to this work?']];
+const RF=[
+ ['Your sacrifice counts too','Holidays apart, cancelled plans and nights of waiting are a real sacrifice. God sees it, even when no one else does.','Where do you need to be seen and thanked right now?'],
+ ['You can’t carry it for them','You can love them, listen and pray. You can’t take away what they’ve seen. That part belongs to God.','What worry about them can you hand over today?'],
+ ['Ask better questions','“How was your day?” is hard to answer after a rough one. Try “What do you need tonight?” or simply sit with them.','What does your loved one need from you this week?'],
+ ['Take care of you','An empty cup can’t pour. Rest, friends and your own faith matter as much as theirs.','Who is supporting you right now?'],
+ ['Know the warning signs','Pulling away, drinking more, not sleeping, talk of being a burden. If you see these, ask directly and reach out for help together.','Is there something you’ve noticed that needs a conversation?'],
+ ['Make home a refuge','Home can be the place where the uniform comes off and the weight comes down.','What small thing would make home more restful this week?'],
+ ['Guard your time together','Long hours and odd schedules strain any relationship. Protect time together, even when it’s short.','When is your next real time together?']];
+
+const TALK=[
+{t:'After a call involving a child',w:'Right after a child’s death or serious injury, back at quarters or before the {work} ends.',
+ s:'Everyone, I want to take a few minutes before we go back to normal, because what we saw today isn’t normal. Calls involving kids hit differently. Many of you are parents, aunts, uncles and coaches. It’s okay if this one follows you home. You did your jobs. You worked hard for that child, and you treated that family with care. Nothing we did or didn’t do changes how hard you fought. Over the next few days, watch for trouble sleeping, short tempers, or not wanting to be around your own kids. Those are normal reactions to an abnormal event. Talk to each other. Peer support and our chaplain are available, and I’ll be checking in on each of you. Before we go, let’s take a moment for that child and that family.',
+ p:['Gather everyone involved, including dispatch or the communications center if you can.','Keep it short. This is not the time to critique the call.','Name normal reactions so nobody thinks they’re weak.','Line up peer support or CISM and tell people exactly how to reach them.','Follow up one-on-one within 72 hours.'],
+ a:['“It was God’s plan” or “everything happens for a reason.”','“That’s the job” or “toughen up.”','Graphic details of the scene.','Second-guessing anyone’s care in front of the group.'],
+ v:'Psalm 34:18',r:'Lord, hold this child and this family tonight. Hold these responders too. Heal what we saw, and give us rest.'},
+{t:'After a suicide',w:'After a suicide call, or when we lose one of our own to suicide.',
+ s:'Everyone, I need to talk with you about something hard. (If it’s one of our own: We lost (name) to suicide.) Grief after a suicide can bring shock, anger, guilt and a lot of questions. All of that is normal. Please hear this clearly: it was not your fault, and there is help for every one of us. If you’re hurting, or you’ve had thoughts of not being here, I want you to tell someone today. Tell me, tell peer support, or call or text 988. Reaching out is the strongest thing you can do, and nobody in this room will think less of you. Over the next weeks we’re going to look out for each other closely. Check on each other, and if you’re worried about someone, ask them directly: “Are you thinking about suicide?” Asking doesn’t put the idea in anyone’s head. It opens the door.',
+ p:['Share only what the family has agreed to share.','Put 988 and your peer support contact in writing for everyone.','If someone seems at risk, ask directly, stay with them and connect them to help.','Watch close friends, those who worked the scene and anyone already struggling.','Plan check-ins for weeks, not days. Anniversaries matter.'],
+ a:['Describing the method or the scene.','Saying “committed suicide” or calling it selfish. Say “died by suicide.”','Saying it “ended their pain” or treating it as a way out.','Gossip or guessing about why.'],
+ v:'Psalm 147:3',r:'God, we don’t understand, and we bring you our grief and our questions. Hold this family. Hold every one of us. Let no one here suffer in silence.'},
+{t:'When we lose one of our own',w:'After a line-of-duty death or the death of an active member.',
+ s:'Everyone, there are no words big enough for today. We lost (name), and every one of us feels it. It’s okay to grieve hard. It’s okay to be angry. It’s okay to not be okay. In the days ahead we will take care of (name)’s family, we will honor them the right way, and we will take care of each other. Nobody carries this alone. If you need time, tell me. If you need to talk, peer support and our chaplain are here, and so am I. (Name) gave everything for the people of this community. We will not forget them.',
+ p:['Tell people in person before they hear it on social media or the news.','Assign a liaison to the family right away.','Bring in CISM, peer support and the chaplain early.','Adjust staffing so grieving members can step back.','Plan for the funeral, the anniversary and the empty seat at the table.'],
+ a:['Talking about cause or blame before the investigation.','Pushing people back to normal too fast.','Comparing grief or saying “at least.”'],
+ v:'John 15:13',r:'Lord, receive (name) into your rest. Comfort their family. Hold us together, and help us honor their life.'},
+{t:'Remarks at a funeral or memorial',w:'Short remarks at a service for a member, a retiree or someone we served.',
+ s:'Good (morning/afternoon). My name is (your name), and I served with (name) at (agency). On behalf of all of us, thank you to the family for letting us share this day. (Name) was (one or two words that describe them). I’ll always remember (one short story). In our work, we go so that others don’t have to face the worst day alone. (Name) lived that. They showed up, they did the hard thing, and they did it with (a quality they were known for). To the family: you are part of our family now, and that doesn’t end today. We will be here. (Name), we have it from here. Rest easy.',
+ p:['Keep it to three to five minutes.','One true story beats a list of accomplishments.','Speak to the family, not to the department.','Ask the family before using humor or faith language.','Write it out, and have a backup reader ready.'],
+ a:['Inside jokes the family won’t understand.','Details of how they died.','Making it about the department or yourself.'],
+ v:'Psalm 23:4',r:'God of all comfort, thank you for the life of (name). Hold this family in their grief, and grant us your peace.'},
+{t:'After a death we couldn’t prevent',w:'After a fire death, a fatal crash, a failed resuscitation, or any outcome that stays with people.',
+ s:'Everyone, let’s take a few minutes. Today we did everything we could, and someone still died. That’s one of the hardest parts of this work. Hear this: the outcome was shaped by a lot of things outside our control. What was in our control, you did. You showed up, you worked, and you treated that person and their family with dignity. If you catch yourself replaying it or asking “what if,” that’s normal. Bring it to me or to peer support instead of carrying it alone. We’ll do a separate review of the call later. Right now I just want to know how you’re doing.',
+ p:['Keep the check-in separate from the after-action review.','Let people talk if they want to, but don’t make anyone share.','Food, water and a few quiet minutes matter.','Check on newer members and anyone with a personal connection.'],
+ a:['Critiquing the call during the check-in.','“Shake it off.”','Blaming anyone in front of others.'],
+ v:'Matthew 11:28–30',r:'Lord, we couldn’t change the outcome today. Hold this family in their loss, and take from us what we were never meant to carry.'},
+{t:'After a mass casualty or violent scene',w:'After a shooting, a mass casualty, multiple deaths, or a scene where responders were in danger.',
+ s:'Everyone, today was not an ordinary day. You walked into chaos and danger, and you did your jobs. For a while it’s normal to feel jumpy, numb, angry or worn out. Some of you won’t feel much now, and it may hit later. All of that is normal. Over the next few days, sleep when you can, eat, go easy on alcohol, and stay close to your people. We’re bringing in peer support and a CISM team, and I’m asking everyone to at least check in with them. That’s not a judgment on anyone. It’s how we take care of our people after a day like this.',
+ p:['Bring in a trained CISM team; formal group sessions should be led by trained people.','Encourage people to limit replaying news and social media coverage.','Include dispatchers, support staff and off-duty people who responded.','Expect delayed reactions; check in again at one week and one month.'],
+ a:['Making anyone describe what they saw in front of the group.','Debating politics about the event.','Assuming the quiet ones are fine.'],
+ v:'Psalm 46:1',r:'God, be our refuge after this day. Comfort the injured and the grieving. Calm our minds and keep us close to each other.'},
+{t:'When one of us is hurt',w:'After a member is seriously injured on duty.',
+ s:'Everyone, here’s what I know right now about (name): (only confirmed facts). I’ll update you as soon as I know more, and you’ll hear it from me first. (Name)’s family is being taken care of. It’s normal to feel shaken, guilty or angry, and if you were there, you may be replaying it. Please talk to someone. We are going to support (name), their family and each other. For now, let’s keep each other safe for the rest of this {work}.',
+ p:['Share only confirmed information.','Protect the member’s privacy: no photos, no social media posts.','Assign someone to support the family.','Watch most closely the people who were with them.'],
+ a:['Guessing about their condition or about fault.','Saying “stay focused” without acknowledging what happened.'],
+ v:'Isaiah 41:10',r:'Lord, be with (name) now. Guide the hands caring for them, comfort their family, and steady every one of us.'},
+{t:'Checking in days later',w:'A few days to a few weeks after any hard event. One-on-one.',
+ s:'Hey, I wanted to check in with you about (the call or event). How are you sleeping? How are things at home? A lot of people notice things showing up later, like being short with family, trouble sleeping, or drinking more. If any of that sounds familiar, you’re not alone, and it doesn’t mean anything is wrong with you. I’m not checking a box here. I really want to know how you’re doing.',
+ p:['Do it one-on-one, in person if you can.','Ask open questions, then listen more than you talk.','If you hear hopelessness, ask directly about suicide and connect them to help.','Decide when you’ll check in again, and do it.'],
+ a:['Asking in front of the whole group.','“You good?” and walking away.'],
+ v:'Galatians 6:2',r:'Lord, give me the right words and the patience to listen. Help them find what they need.'},
+{t:'Talking with children about a loss',w:'When a parent’s coworker has died, or children will go to a funeral.',
+ s:'Something sad happened. (Name), who worked with (Mom/Dad), died. When someone dies, their body stops working and they can’t come back. It’s okay to feel sad, mad or confused, and you can ask me anything. (Mom/Dad) is safe right now, and a lot of people work hard to keep everyone safe. We’re going to remember (name) together.',
+ p:['Use simple, true words like “died,” not “went to sleep” or “we lost them.”','Expect the same questions many times, and answer them patiently.','Let them choose whether to go to the service, and tell them what they’ll see there.','Keep routines as normal as you can.'],
+ a:['Hiding that something happened. Kids notice.','Details of how the person died.','Promising nothing bad will ever happen.'],
+ v:'Psalm 147:3',r:'God, hold our children close. Help them feel safe and loved, and help us answer their questions with truth and kindness.'}
+];
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let mode=(()=>{const h=new Date().getHours();return h>=5&&h<17?'am':'pm'})();
+let role=store.get('sf-role','fire');if(!ROLES[role])role='fire';
+let off=0,filter='All',saved=store.get('sf-saved',[]),cur=null;
+let ver=store.get('sf-ver','kjv');if(ver!=='web')ver='kjv';
+const vt=v=>ver==='kjv'?v.k:v.t;
+const vByRef=r=>V.find(v=>v.r===r);
+const dn=()=>{const d=new Date();d.setDate(d.getDate()+off);return dayNum(d)};
+const AM=V.filter(v=>v.s==='am'),PM=V.filter(v=>v.s==='pm');
+const dayNum=d=>Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);
+const mod=(a,n)=>((a%n)+n)%n;
+const R=()=>ROLES[role];
+const fill=s=>s.replace(/\{(\w+)\}/g,(m,k)=>R()[k]||m);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function applyRole(){
+  const r=R();
+  $('role').value=role;$('sub').textContent='Daily devotional '+r.sub;
+  $('embF').style.display=r.emb==='F'?'block':'none';$('embC').style.display=r.emb==='C'?'block':'none';
+  document.querySelectorAll('.fg').forEach(g=>{g.style.display=g.dataset.r.split(' ').includes(role)?'inline':'none'});
+  $('tNH').textContent=r.fam?'At home':'On the line';
+  $('qbH').textContent=r.fam?QF.bH:r.before;$('qbS').textContent=r.fam?QF.bS:QW.bS;
+  $('qaH').textContent=r.fam?QF.aH:fill(QW.aH);$('qaS').textContent=r.fam?QF.aS:QW.aS;
+  $('helpP').textContent=r.fam?'Loving someone in this work carries its own weight. If you are struggling, or worried about them, reach out now. These lines serve families too.':'Mental toughness includes knowing when to call for backup. If the weight isn’t lifting, or you’re thinking about not being here, reach out now. '+(r.tail||'Peer support, a chaplain or your EAP are good places to start too.');
+  $('lines').innerHTML=r.lines.map(k=>{const l=LINES[k];return `<a href="${l[2]}"><b>${esc(l[0])}</b><span>${esc(l[1])}</span></a>`}).join('');
+}
+function render(){
+  document.body.classList.toggle('night',mode==='pm');
+  $('bAm').setAttribute('aria-pressed',mode==='am');$('bPm').setAttribute('aria-pressed',mode==='pm');
+  const d=new Date();d.setDate(d.getDate()+off);
+  const n=dayNum(d),list=mode==='am'?AM:PM,pr=P[(R().fam?'fam_':'')+mode];
+  cur=list[mod(n,list.length)];
+  cur.prayer=fill(pr[mod(n,pr.length)]);
+  $('dayLbl').textContent=(off===0?'Today':d.toLocaleDateString(undefined,{weekday:'long'}))+' · '+d.toLocaleDateString(undefined,{month:'short',day:'numeric'});
+  $('tTag').textContent=cur.th==='Toughness'?'Mental toughness':cur.th;
+  $('tVerse').textContent=vt(cur);$('tRef').textContent=cur.r+' · '+ver.toUpperCase();$('ver').value=ver;
+  const rl=R().fam?RF:RW,rf=rl[mod(n,rl.length)];
+  $('rT').textContent=fill(rf[0]);$('rB').textContent=fill(rf[1]);$('rQ').textContent=fill(rf[2]);
+  $('tNote').textContent=R().fam?cur.f:fill(cur.n);
+  $('tPH').textContent=mode==='am'?'Morning prayer':'Night prayer';
+  const p=$('tPrayer');p.textContent=cur.prayer+' ';const a=document.createElement('span');a.className='amen';a.textContent='Amen.';p.append(a);
+  $('today').textContent=off===0?'Today':'Back to today';
+  $('save').textContent=saved.includes(cur.r)?'Saved ✓':'Save verse';
+}
+const item=v=>`<li><q>${esc(vt(v))}</q><div class="meta"><span>${esc(v.r)}</span><button data-r="${esc(v.r)}">${saved.includes(v.r)?'Remove':'Save'}</button></div></li>`;
+function renderLib(){
+  $('chips').innerHTML=['All','Stress','Hopelessness','Toughness'].map(c=>`<button aria-pressed="${c===filter}" data-c="${c}">${c==='Toughness'?'Mental toughness':c}</button>`).join('');
+  $('vl').innerHTML=V.filter(v=>filter==='All'||v.th===filter).map(item).join('');
+  const s=V.filter(v=>saved.includes(v.r));
+  $('sl').innerHTML=s.length?s.map(item).join(''):'<li class="empty">Nothing saved yet. Tap “Save verse” on a card to keep it here.</li>';
+}
+function toggle(r){saved=saved.includes(r)?saved.filter(x=>x!==r):[...saved,r];store.set('sf-saved',saved);render();renderLib()}
+function toast(m){$('toast').textContent=m;clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').textContent='',2500)}
+function openD(before){const r=R(),q=r.fam?QF:QW;$('dH').textContent=before?(r.fam?QF.bH:r.before):(r.fam?QF.aH:fill(QW.aH));const n=dn(),arr=before?q.b:q.a,vr=(before?VB:VA)[mod(n,7)],vv=vByRef(vr);$('dP').textContent=fill(arr[mod(n,arr.length)])+' Amen.';$('dV').textContent='“'+vt(vv)+'” '+vr+' ('+ver.toUpperCase()+')';try{$('dlg').showModal()}catch(e){$('dlg').setAttribute('open','')}}
+
+let topic=0;
+$('topic').innerHTML=TALK.map((k,i)=>`<option value="${i}">${esc(k.t)}</option>`).join('');
+const li=a=>a.map(x=>`<li>${esc(fill(x))}</li>`).join('');
+function renderTalk(){
+  const k=TALK[topic],vv=vByRef(k.v);
+  $('kW').textContent='When: '+fill(k.w);$('kS').textContent=fill(k.s);
+  $('kP').innerHTML=li(k.p);$('kA').innerHTML=li(k.a);
+  $('kV').textContent='“'+vt(vv)+'” '+k.v+' ('+ver.toUpperCase()+')';
+  $('kR').textContent=fill(k.r)+' Amen.';
+}
+$('topic').onchange=e=>{topic=+e.target.value;renderTalk()};
+$('kCopy').onclick=async()=>{const k=TALK[topic],vv=vByRef(k.v);
+  const txt=`${k.t.toUpperCase()}\nWhen: ${fill(k.w)}\n\nWHAT YOU MIGHT SAY\n${fill(k.s)}\n\nKEY POINTS\n${k.p.map(x=>'• '+fill(x)).join('\n')}\n\nAVOID\n${k.a.map(x=>'• '+fill(x)).join('\n')}\n\nSCRIPTURE\n“${vt(vv)}” ${k.v} (${ver.toUpperCase()})\n\nPRAYER\n${fill(k.r)} Amen.\n\nNeed to talk? Call or text 988.`;
+  try{await navigator.clipboard.writeText(txt);$('kToast').textContent='Copied. Paste it into your notes or a document.'}catch(e){$('kToast').textContent='Copy was blocked here. Press and hold the text to copy it.'}};
+$('ver').onchange=e=>{ver=e.target.value;store.set('sf-ver',ver);render();renderLib();renderTalk()};
+$('role').onchange=e=>{role=e.target.value;store.set('sf-role',role);applyRole();render();renderTalk()};
+$('bAm').onclick=()=>{mode='am';render()};$('bPm').onclick=()=>{mode='pm';render()};
+$('prev').onclick=()=>{off--;render()};$('next').onclick=()=>{off++;render()};$('today').onclick=()=>{off=0;render()};
+$('save').onclick=()=>{toggle(cur.r);toast(saved.includes(cur.r)?'Saved to your list.':'Removed from your list.')};
+$('copy').onclick=async()=>{const txt=`${vt(cur)}\n— ${cur.r} (${ver.toUpperCase()})\n\n${cur.prayer} Amen.`;try{await navigator.clipboard.writeText(txt);toast('Copied. Paste it wherever you like.')}catch(e){toast('Copy was blocked here. Press and hold the verse to copy it.')}};
+$('qBefore').onclick=()=>openD(true);$('qAfter').onclick=()=>openD(false);
+$('dClose').onclick=()=>{try{$('dlg').close()}catch(e){$('dlg').removeAttribute('open')}};
+$('chips').onclick=e=>{const b=e.target.closest('button');if(b){filter=b.dataset.c;renderLib()}};
+document.querySelector('.lib').addEventListener('click',e=>{const b=e.target.closest('button[data-r]');if(b)toggle(b.dataset.r)});
+applyRole();render();renderLib();renderTalk();
+try{if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js')}catch(e){}
+}
+</script>
+</body>
+</html>
