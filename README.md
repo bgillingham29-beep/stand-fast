@@ -15,6 +15,8 @@ A free daily devotional web app for those who serve and the people who love them
 - Private journal, a check-on list, memorial dates, and shareable verse pictures
 - Short series: Elijah and burnout, Psalm 23 for the valley, Back after an injury
 - Your own peer support and chaplain contacts alongside the national lines
+- Night gratitude prompt, text size, and a backup code to move to a new phone
+- Chaplain's corner for a weekly message
 - Saved verses (everything personal stays on each phone only)
 - Crisis and peer support lines for each group, including 988
 
@@ -24,6 +26,23 @@ A free daily devotional web app for those who serve and the people who love them
 
 ## Notes
 Scripture from the King James Version and the World English Bible, both public domain. Prayers, reflections and talking points are original to this app. This app is not a substitute for professional help. In an emergency, call 911. For crisis support, call or text 988.
+
+## Chaplain's corner
+To post a weekly message, open `chaplain.json` on GitHub, tap the pencil icon, fill in the four lines, and commit:
+
+```json
+{
+  "title": "Rest is not weakness",
+  "message": "This week, take one full day off the radio.",
+  "from": "Chaplain Name",
+  "date": "Dec 8, 2026"
+}
+```
+
+Leave `message` empty to hide the card.
+
+## Privacy policy
+https://bgillingham29-beep.github.io/stand-fast/privacy.html (use this link in the app stores).
 
 ## Updating
 Edit `index.html` and commit. GitHub Pages republishes the site in about a minute.

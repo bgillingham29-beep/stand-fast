@@ -12,7 +12,7 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Stand Fast Devotional</title>
-<meta name="claude:search" content="A daily devotional app with a morning prayer and a night prayer, each paired with a Bible verse and a short reflection, for firefighters, EMS, 911 dispatchers, law enforcement, corrections, military, hospital workers, retirees and their families. Pick who you are praying as and the reflections, prayers, scene and help lines change to match. Verses come in the King James Version or the World English Bible and focus on stress, hopelessness and mental toughness, with a daily reflection, rotating prayers for before and after a hard call, tools for box breathing, read-aloud, a private journal, a check-on list, memorial dates, shareable verse pictures, short Bible study series, a talking-points section for leaders after hard calls, suicides, line-of-duty deaths and funerals, and a saved list. Looks like a dawn or night sky over a station, like a chaplain's pocket card.">
+<meta name="claude:search" content="A daily devotional app with a morning prayer and a night prayer, each paired with a Bible verse and a short reflection, for firefighters, EMS, 911 dispatchers, law enforcement, corrections, military, hospital workers, retirees and their families. Pick who you are praying as and the reflections, prayers, scene and help lines change to match. Verses come in the King James Version or the World English Bible and focus on stress, hopelessness and mental toughness, with a daily reflection, rotating prayers for before and after a hard call, tools for box breathing, read-aloud, a private journal, a check-on list, memorial dates, shareable verse pictures, short Bible study series, a chaplain's corner, a night gratitude prompt, text size and backup settings, a talking-points section for leaders after hard calls, suicides, line-of-duty deaths and funerals, and a saved list. Looks like a dawn or night sky over a station, like a chaplain's pocket card.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;1,7..72,400&display=swap" rel="stylesheet">
 <style>
@@ -196,6 +196,7 @@ body.night .am-only{opacity:0}body:not(.night) .pm-only{opacity:0}
   <div class="ref" id="tRef"></div>
   <div class="sec"><h2 id="tNH">On the line</h2><p id="tNote" style="margin:0"></p></div>
   <div class="sec"><h2 id="tPH"></h2><p class="prayer" id="tPrayer"></p></div>
+  <div class="sec" id="gWrap" hidden><h2>One good thing from today</h2><div class="f" style="margin:0"><input id="gIn" placeholder="Something you’re grateful for" aria-label="One good thing from today" autocomplete="off"></div><div class="row" style="margin-top:8px"><button class="grow" id="gSave">Save to journal</button></div><p class="note" id="gMsg" style="margin:6px 0 0"></p></div>
   <div class="row">
     <button id="prev" aria-label="Previous day">‹ Prev</button>
     <button id="today" class="grow">Today</button>
@@ -231,6 +232,9 @@ dialog h2{font-size:28px;margin-bottom:8px}
 .ask{background:var(--chip);border-radius:12px;padding:12px 14px}
 .ask b{color:var(--acc)}
 </style>
+<div class="wrap">
+<article class="card" id="chap" hidden><span class="tag">Chaplain’s corner</span><h3 id="chT" style="font-size:clamp(24px,5vw,30px);margin:10px 0 8px"></h3><p id="chM" style="white-space:pre-wrap;margin:0 0 8px"></p><p class="ref" id="chF" style="margin:0"></p></article>
+</div>
 <div class="wrap">
 <article class="card refl">
   <span class="tag">Daily reflection</span>
@@ -359,7 +363,8 @@ footer{padding:18px 0 40px;color:var(--soft);font-size:14px}
     <div class="lines" id="lines"></div>
   </div>
 </section>
-<div class="wrap"><footer>Scripture from the King James Version and the World English Bible (both public domain; WEB shown with “the LORD” for the divine name). Prayers and reflections are original to this app. In an emergency, call 911.</footer></div>
+<style>.fbtns{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}.fbtns>*{flex:1 1 150px}.btnlink{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;background:var(--chip);border:1px solid var(--line);color:var(--ink);font-weight:600;text-decoration:none;padding:0 16px;text-align:center}</style>
+<div class="wrap"><div class="fbtns"><button id="fSet">Text size and backup</button><button id="fAbout">About and privacy</button><a class="btnlink" href="https://github.com/bgillingham29-beep/stand-fast/issues/new">Send feedback</a></div><footer>Scripture from the King James Version and the World English Bible (both public domain; WEB shown with “the LORD” for the divine name). Prayers and reflections are original to this app. In an emergency, call 911.</footer></div>
 
 <script>
 {
@@ -408,7 +413,7 @@ const V=[
 {s:'am',th:'Toughness',r:'John 15:13',t:'Greater love has no one than this, that someone lay down his life for his friends.',n:'You signed up to put yourself on the line for strangers. You are loved by Someone who already did it for you.',f:'The one you love risks a lot for strangers. They, and you, are loved by Someone who gave everything.'},
 {s:'am',th:'Stress',r:'Psalm 121:7–8',t:'The LORD will keep you from all evil. He will keep your soul. The LORD will keep your going out and your coming in, from this time forward, and forever more.',n:'Every {work} is a going out and a coming in. Pray it on your way out the door.',f:'Pray this over them as they head out the door, and again when they come home.'},
 {s:'pm',th:'Stress',r:'Psalm 4:8',t:'In peace I will both lay myself down and sleep, for you, the LORD alone, make me live in safety.',n:'Rest after a hard {work} can be light and broken. Ask for peace in whatever rest you get.',f:'Sleeping while they’re on duty is hard. Ask for peace in the rest you get.'},
-{s:'pm',th:'Stress',r:'Matthew 11:28–30',t:'Come to me, all you who labor and are heavily burdened, and I will give you rest. Take my yoke upon you, and learn from me, for I am gentle and lowly in heart; and you will find rest for your souls. For my yoke is easy, and my burden is light.',n:'You’ve carried other people’s worst days. Tonight, hand something over.',f:'You carry their stress, the household and your own load. Hand something over tonight.'},
+{s:'pm',th:'Stress',r:'Matthew 11:28–30',t:'Come to me, all you who labor and are heavily burdened, and I will give you rest. Take my yoke upon you, and learn from me, for I am gentle and humble in heart; and you will find rest for your souls. For my yoke is easy, and my burden is light.',n:'You’ve carried other people’s worst days. Tonight, hand something over.',f:'You carry their stress, the household and your own load. Hand something over tonight.'},
 {s:'pm',th:'Stress',r:'Philippians 4:6–7',t:'In nothing be anxious, but in everything, by prayer and petition with thanksgiving, let your requests be made known to God. And the peace of God, which surpasses all understanding, will guard your hearts and your thoughts in Christ Jesus.',n:'The {event}s that replay at night need a guard on the door. Name them in prayer and let peace stand watch.',f:'When your mind fills with what-ifs, name them in prayer and let peace stand guard.'},
 {s:'pm',th:'Hopelessness',r:'Psalm 34:18',t:'The LORD is near to those who have a broken heart, and saves those who have a crushed spirit.',n:'If tonight you feel crushed, that is exactly where God draws nearest. You are not too far gone.',f:'If tonight you feel crushed, that is exactly where God draws nearest.'},
 {s:'pm',th:'Hopelessness',r:'Psalm 42:11',t:'Why are you in despair, my soul? Why are you disturbed within me? Hope in God! For I shall still praise him, the saving help of my countenance, and my God.',n:'The psalmist argues with his own despair. You can too. Feelings are real, but they don’t get to write the final report.',f:'You can argue with your own despair too. It doesn’t get the last word.'},
@@ -672,6 +677,7 @@ function render(){
   const p=$('tPrayer');p.textContent=cur.prayer+' ';const a=document.createElement('span');a.className='amen';a.textContent='Amen.';p.append(a);
   $('today').textContent=off===0?'Today':'Back to today';
   $('save').textContent=saved.includes(cur.r)?'Saved ✓':'Save verse';
+  gratRender();
 }
 const item=v=>`<li><q>${esc(vt(v))}</q><div class="meta"><span>${esc(v.r)}</span><button data-r="${esc(v.r)}">${saved.includes(v.r)?'Remove':'Save'}</button></div></li>`;
 function renderLib(){
@@ -906,6 +912,83 @@ function openSeries(){
 const TOOLS={reset:openReset,share:openShare,journal:openJournal,people:openPeople,memorial:openMemorial,series:openSeries,contacts:openContacts,
   help:()=>document.querySelector('.help').scrollIntoView({behavior:'smooth'})};
 document.querySelector('.tools').onclick=e=>{const b=e.target.closest('button[data-tool]');if(b)TOOLS[b.dataset.tool]()};
+
+// ---------- Text size ----------
+const ZOOM={normal:1,large:1.15,xl:1.3};
+function applyZoom(){const z=store.get('sf-text','normal');document.body.style.zoom=ZOOM[z]||1}
+
+// ---------- Night gratitude ----------
+function gratRender(){
+  const w=$('gWrap');if(!w)return;
+  w.hidden=mode!=='pm'||off!==0;
+  const e=S.get('sf-journal').find(x=>x.d===todayStr());
+  const m=e&&e.t.match(/One good thing: (.*)/);
+  $('gIn').value=m?m[1]:'';$('gMsg').textContent=m?'Saved to today’s journal.':'';
+}
+$('gSave').onclick=()=>{
+  const v=$('gIn').value.trim();if(!v)return;const t=todayStr();
+  const J=S.get('sf-journal'),e=J.find(x=>x.d===t),line='One good thing: '+v;
+  if(e){e.t=/One good thing: .*/.test(e.t)?e.t.replace(/One good thing: .*/,line):e.t+'\n'+line}else J.push({d:t,t:line});
+  S.set('sf-journal',J);$('gMsg').textContent='Saved to today’s journal.';
+};
+
+// ---------- Chaplain's corner (reads chaplain.json next to the app, when hosted) ----------
+(async()=>{
+  try{
+    if(!/^https?:$/.test(location.protocol))return;
+    const r=await fetch('chaplain.json',{cache:'no-store'});if(!r.ok)return;
+    const c=await r.json();if(!c||!c.message||!String(c.message).trim())return;
+    $('chT').textContent=String(c.title||'A word for this week');$('chM').textContent=String(c.message);
+    $('chF').textContent=[c.from,c.date].filter(Boolean).map(String).join(' · ');$('chap').hidden=false;
+  }catch(e){}
+})();
+
+// ---------- Settings & backup ----------
+const KEYS=['sf-saved','sf-journal','sf-people','sf-mem','sf-contacts','sf-series','sf-role','sf-ver','sf-text'];
+const toCode=()=>{const o={};KEYS.forEach(k=>{try{const v=localStorage.getItem(k);if(v!==null)o[k]=JSON.parse(v)}catch(e){}});
+  return 'SF1:'+btoa(unescape(encodeURIComponent(JSON.stringify(o))))};
+function openSettings(){
+  const z=store.get('sf-text','normal');
+  openSheet('Settings and backup',`<h3 style="font-size:20px;color:var(--acc);margin:0 0 6px">Text size</h3>
+  <div class="chips2" id="zs">${[['normal','Normal'],['large','Large'],['xl','Extra large']].map(([k,l])=>`<button data-z="${k}" aria-pressed="${k===z}">${l}</button>`).join('')}</div>
+  <div class="sec"><h3 style="font-size:20px;color:var(--acc);margin:0 0 6px">Back up your things</h3>
+  <p class="note" style="margin-top:0">Your journal, check-on list, memorial dates, contacts, saved verses and settings live only on this phone. Copy this backup code and keep it somewhere safe, like a note or an email to yourself. Paste it below on a new phone to bring everything back.</p>
+  <div class="row"><button class="grow" id="bcopy">Copy my backup code</button></div><p class="note" id="bmsg"></p>
+  <div class="f"><label class="sm" for="bin">Restore from a backup code</label><textarea id="bin" placeholder="Paste a code that starts with SF1:" style="min-height:90px"></textarea></div>
+  <div class="row"><button class="grow" id="brest">Restore</button></div><p class="note" id="rmsg"></p></div>`);
+  $('zs').onclick=e=>{const b=e.target.closest('button[data-z]');if(!b)return;store.set('sf-text',b.dataset.z);applyZoom();[...$('zs').children].forEach(x=>x.setAttribute('aria-pressed',x===b))};
+  $('bcopy').onclick=async()=>{const code=toCode();try{await navigator.clipboard.writeText(code);$('bmsg').textContent='Copied. Paste it somewhere safe.'}catch(e){$('bin').value=code;$('bmsg').textContent='Copy was blocked here. The code is in the box below. Press and hold to copy it.'}};
+  $('brest').onclick=()=>{
+    const raw=$('bin').value.trim();
+    try{
+      if(!raw.startsWith('SF1:'))throw 0;
+      const o=JSON.parse(decodeURIComponent(escape(atob(raw.slice(4)))));
+      if(!o||typeof o!=='object')throw 0;
+      const b=$('brest');if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Tap again to replace what’s on this phone';return}
+      KEYS.forEach(k=>{if(k in o)store.set(k,o[k])});
+      saved=store.get('sf-saved',[]);const r0=store.get('sf-role',role);if(ROLES[r0])role=r0;const v0=store.get('sf-ver',ver);if(v0==='web'||v0==='kjv')ver=v0;
+      applyZoom();applyRole();render();renderLib();renderTalk();memBanner();
+      $('rmsg').textContent='Restored.';b.textContent='Restore';b.dataset.c='';
+    }catch(e){$('rmsg').textContent='That doesn’t look like a Stand Fast backup code.'}
+  };
+}
+
+// ---------- About & privacy ----------
+const FEEDBACK='https://github.com/bgillingham29-beep/stand-fast/issues/new';
+function openAbout(){
+  openSheet('About and privacy',`<p style="margin-top:0"><b>Stand Fast</b> is a free daily devotional for those who serve and the people who love them: fire, EMS, dispatch, law enforcement, corrections, military, hospital workers, retirees and families.</p>
+  <p>Made by a Florida fire service veteran as a personal project. It is not affiliated with any government agency or department.</p>
+  <div class="sec"><h3 style="font-size:20px;color:var(--acc);margin:0 0 6px">Your privacy</h3>
+  <ul style="margin:0;padding-left:20px"><li>No accounts, no ads, no tracking.</li><li>Your journal, lists, contacts and settings are stored only on your phone. They are never sent to anyone.</li><li>The app loads its fonts from Google Fonts, which sees a normal web request from your device.</li><li>Deleting the app or clearing your browser data erases what you saved, unless you kept a backup code.</li></ul></div>
+  <div class="sec"><h3 style="font-size:20px;color:var(--acc);margin:0 0 6px">Important</h3>
+  <p style="margin:0">This app offers encouragement and prayer. It is not counseling, medical care or a crisis service. In an emergency, call 911. If you are struggling or thinking about suicide, call or text 988.</p></div>
+  <div class="sec"><h3 style="font-size:20px;color:var(--acc);margin:0 0 6px">Credits</h3>
+  <p style="margin:0">Scripture from the King James Version and the World English Bible, both public domain. Prayers, reflections, series and talking points are original to this app.</p></div>
+  <div class="row"><a class="btnlink grow" href="${FEEDBACK}">Send feedback or report a typo</a></div>
+  <p class="note">Feedback opens a form on GitHub (free account needed).</p>`);
+}
+$('fSet').onclick=openSettings;$('fAbout').onclick=openAbout;
+applyZoom();
 
 applyRole();render();renderLib();renderTalk();memBanner();
 try{if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js')}catch(e){}
