@@ -12,7 +12,7 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Stand Fast Devotional</title>
-<meta name="claude:search" content="A daily devotional app with a morning prayer and a night prayer, each paired with a Bible verse and a short reflection, for firefighters, EMS, 911 dispatchers, law enforcement, corrections, military, hospital workers, retirees and their families. Pick who you are praying as and the reflections, prayers, scene and help lines change to match. Verses come in the King James Version or the World English Bible and focus on stress, hopelessness and mental toughness, with a daily reflection, rotating prayers for before and after a hard call, tools for box breathing, read-aloud, a private journal, a check-on list, memorial dates, shareable verse pictures, short Bible study series, a chaplain's corner, a night gratitude prompt, text size and backup settings, a talking-points section for leaders after hard calls, suicides, line-of-duty deaths and funerals, and a saved list. Looks like a dawn or night sky over a station, like a chaplain's pocket card.">
+<meta name="claude:search" content="A daily devotional app with a morning prayer and a night prayer, each paired with a Bible verse and a short reflection, for firefighters, EMS, 911 dispatchers, law enforcement, corrections, military, hospital workers, retirees and their families. Pick who you are praying as and the reflections, prayers, scene and help lines change to match. Verses come in the King James Version or the World English Bible and focus on stress, hopelessness and mental toughness, with a daily reflection, rotating prayers for before and after a hard call, tools for box breathing, read-aloud, a private journal, a check-on list, memorial dates, shareable verse pictures, short Bible study series, a daily at-home step and a shared question for couples, a chaplain's corner, a night gratitude prompt, text size and backup settings, a talking-points section for leaders after hard calls, suicides, line-of-duty deaths and funerals, and a saved list. Looks like a dawn or night sky over a station, like a chaplain's pocket card.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;1,7..72,400&display=swap" rel="stylesheet">
 <style>
@@ -176,6 +176,9 @@ body.night .am-only{opacity:0}body:not(.night) .pm-only{opacity:0}
 </div>
 
 <style>
+.same{background:var(--chip);border-radius:14px;padding:14px 16px}
+.same b{font:700 20px "Barlow Condensed",sans-serif;color:var(--acc)}
+.sq{font:italic 400 18px/1.5 Literata,Georgia,serif;margin:0 0 10px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,30px);margin-top:14px}
 .tag{display:inline-block;font:600 13px Barlow,sans-serif;color:var(--acc);border:1px solid var(--acc);border-radius:99px;padding:2px 10px}
 .verse{font:400 clamp(21px,4.4vw,27px)/1.42 Literata,Georgia,serif;margin:12px 0 6px}
@@ -195,6 +198,8 @@ body.night .am-only{opacity:0}body:not(.night) .pm-only{opacity:0}
   <p class="verse" id="tVerse"></p>
   <div class="ref" id="tRef"></div>
   <div class="sec"><h2 id="tNH">On the line</h2><p id="tNote" style="margin:0"></p></div>
+  <div class="sec"><h2>At home today</h2><p id="tHome" style="margin:0"></p></div>
+  <div class="sec"><div class="same"><b>Same page</b><p class="note" id="tSameP" style="margin:4px 0 8px"></p><p class="sq" id="tQ"></p><button id="shareFam" class="grow" style="width:100%">Send to my spouse</button><p class="note" id="sfMsg" style="margin:6px 0 0"></p></div></div>
   <div class="sec"><h2 id="tPH"></h2><p class="prayer" id="tPrayer"></p></div>
   <div class="sec" id="gWrap" hidden><h2>One good thing from today</h2><div class="f" style="margin:0"><input id="gIn" placeholder="Something you’re grateful for" aria-label="One good thing from today" autocomplete="off"></div><div class="row" style="margin-top:8px"><button class="grow" id="gSave">Save to journal</button></div><p class="note" id="gMsg" style="margin:6px 0 0"></p></div>
   <div class="row">
@@ -464,18 +469,20 @@ const QR={bH:'For those still serving',bS:'Pray for today’s crews',aH:'When th
 const P={
  am:['Lord, {start}, I give you this {work}. Steady my hands, clear my head, and make me brave when it counts. Watch over {mteam} and bring every one of us home. Let me treat every person I meet with dignity, as if they were my own.',
   'God, I don’t know what this {work} holds, but you do. Give me courage to step in and wisdom to know when to step back. Guard {mteam} as closely as my own life. Make me calm in the chaos so others can find calm in me.',
-  'Father, renew my strength this morning. Where yesterday left me tired or doubtful, give me fresh mercy. Help me stay sharp on the routine and steady in the hardest moments. Keep me ready.',
+  'Father, renew my strength this morning. Where yesterday left me tired or doubtful, give me fresh mercy. Help me stay sharp on the routine and steady in the hardest moments. Bless my family while I’m gone, and let me come home with something left for them.',
   'Lord, make me tough in the right ways: strong in body, steady in mind, soft enough in heart to still care. Keep pride and shortcuts out of my work. When I am afraid, let me remember you go first.',
   'God of every {work}, thank you for the privilege of serving. Let me be someone people are glad to see on the worst day of their lives. Protect my family while I’m away, and bring me home to them.',
-  'Lord, I bring you the stress I’m already carrying into this day. Don’t let it make me careless or short with the people around me. Give me patience with the people I serve, loyalty to {mteam}, and courage under load.',
-  'Father, send me where I’m needed today. Keep us safe {safe}. Help me lead well, follow well, and speak up when something isn’t right. Be my strength when mine runs out.'],
+  'Lord, I bring you the stress I’m already carrying into this day. Don’t let it make me careless or short with the people around me. Give me patience with the people I serve, loyalty to {mteam}, and courage under load. Don’t let me carry today’s stress home and pour it out on the people I love.',
+  'Father, send me where I’m needed today. Keep us safe {safe}. Help me lead well, follow well, and speak up when something isn’t right. Be my strength when mine runs out.',
+  'Lord, bless my spouse and my children today. Give them peace while I’m on duty, and let them know they come first.'],
  pm:['Lord, this {work} is ending and I lay it down. Every {event} I carried today, I hand to you. Where I did well, thank you. Where I fell short, forgive me and teach me. Quiet my mind and give me real rest tonight.',
-  'God, some of what I saw today is still with me. Guard my thoughts and my sleep. Comfort the families we met on their hardest day. Give me the courage to talk about it instead of burying it.',
+  'God, some of what I saw today is still with me. Guard my thoughts and my sleep. Comfort the families we met on their hardest day. Give me the courage to talk about it instead of burying it, and help me leave the call at the door so my family gets the real me tonight.',
   'Father, when hope feels thin, remind me I am not alone and not finished. Hold me through the dark hours. If I am struggling, give me the strength to reach out to someone tonight.',
   'Lord, thank you for bringing {mteam} home. Watch over those still on duty tonight. Let me be present with my family, not still {back} in my head.',
-  'God, I release the outcomes I could not control. I did what I could with what I had. Let your peace stand guard over my heart, and let morning find me renewed.',
+  'God, I release the outcomes I could not control. I did what I could with what I had. Let your peace stand guard over my heart, make me patient and present with my family tonight, and let morning find me renewed.',
   'Lord, where anger, numbness or fear has built up in me, soften it. Heal what this work has worn down. Give me sweet sleep, and wake me ready if I’m called.',
-  'Father, you are my refuge. Tonight I rest in your shadow, not in my own strength. Keep my home and everyone I serve with safe until morning.'],
+  'Father, you are my refuge. Tonight I rest in your shadow, not in my own strength. Keep my home and everyone I serve with safe until morning.',
+  'God, as I walk back in the door, help me switch from the job to being a spouse and a parent. Let my family get the best of me, not the rest of me.'],
  fam_am:['Lord, as my loved one heads out today, go with them. Keep them safe, keep them sharp, and bring them home to us. Give me peace while I wait.',
   'God, give me strength for the days I hold everything together at home. Help me be patient, present and kind, even when I’m tired of doing it alone.',
   'Father, guard their body, their mind and their heart today. Let them see your goodness, even in the hard places their work takes them.',
@@ -526,6 +533,8 @@ const K={
 'Psalm 91:1–2':'He that dwelleth in the secret place of the most High shall abide under the shadow of the Almighty. I will say of the LORD, He is my refuge and my fortress: my God; in him will I trust.'
 };
 V.forEach(v=>v.k=K[v.r]);
+const HOME={"Joshua 1:9": ["Before you leave, tell someone at home one thing you’re looking forward to when you’re back.", "What are you afraid of right now, and how can we face it together?"], "Isaiah 41:10": ["Ask the people at home what they need strength for today, and pray for it by name.", "Where do you need help this week that you haven’t asked for?"], "Isaiah 43:2": ["Send someone at home a short “thinking of you” text during the day.", "What feels like deep water for us right now?"], "Philippians 4:13": ["Pick one household job and take it off your partner’s plate today.", "Where are you running on your own strength and wearing out?"], "2 Timothy 1:7": ["Use a calm voice at home tonight, even if the day was loud.", "What has fear been telling you lately?"], "Lamentations 3:22–23": ["Start fresh at home today. Let go of yesterday’s argument.", "Is there anything from yesterday we need to let go of?"], "Isaiah 40:31": ["Plan one thing this week that refills you both.", "What refills you, and when did you last get to do it?"], "Deuteronomy 31:6": ["Tell your kids, or someone you love, that you’re proud of them.", "What hard thing is coming up that we can walk into together?"], "Isaiah 6:8": ["Thank your family for what your service asks of them.", "What has this calling cost our family, and what has it given us?"], "Galatians 6:9": ["Notice one thing someone at home did today, and thank them for it.", "What good thing are we tired of doing that is still worth it?"], "Psalm 46:1": ["Agree on a simple text for hard days, like one word that means “rough one, be gentle.”", "When trouble hits, what do you need most from me?"], "2 Corinthians 4:8–9": ["Be honest at home about how pressed you feel. Use a number from 1 to 10.", "On a scale of 1 to 10, how pressed are you feeling right now?"], "John 15:13": ["Do one thing today that puts someone at home first.", "How do you feel most loved by me?"], "Psalm 121:7–8": ["Make leaving and coming home a moment: a hug, a word, a short prayer at the door.", "What would make our goodbyes and hellos better?"], "Psalm 4:8": ["Keep phones out of the bedroom tonight if you can.", "What helps you actually rest?"], "Matthew 11:28–30": ["Ask someone at home, “What can I take off your plate?”", "What burden are you carrying that I don’t know about?"], "Philippians 4:6–7": ["Before bed, name one worry and one thank-you out loud.", "What are you worried about, and what are you thankful for today?"], "Psalm 34:18": ["If someone at home is hurting, sit with them without trying to fix it.", "Is anything breaking your heart right now?"], "Psalm 42:11": ["Put on music, step outside together, or do something that lifts the mood at home.", "What has been getting you down, and what lifts you up?"], "Romans 15:13": ["Share one thing you’re hopeful about with your family.", "What are you hoping for in the next year?"], "Jeremiah 29:11": ["Talk about one plan for the future you’re looking forward to together.", "Where do you see us in five years?"], "John 14:27": ["Make the first ten minutes at home calm: no news and no problems yet.", "What makes our home feel peaceful to you?"], "1 Peter 5:7": ["Write down tomorrow’s worries and leave them on the counter for the night.", "What worry can we hand over together tonight?"], "Psalm 147:3": ["Offer a hug, a back rub, or just your company to someone who’s worn out.", "Is there an old hurt between us that still needs healing?"], "Psalm 23:4": ["If today was dark, tell someone at home, even if all you say is “it was a hard one.”", "What helps when one of us comes home from a dark day?"], "Romans 8:38–39": ["Tell someone at home that nothing changes how much you love them.", "When do you feel far from God, or from me?"], "Ecclesiastes 4:9–10": ["Ask your partner, “How are you really doing?” and wait for the answer.", "How can we lift each other up when one of us falls?"], "Galatians 6:2": ["Split one burden tonight: dishes, bedtime, or a hard phone call.", "What load could we share better?"], "Psalm 3:5": ["Protect the sleep of whoever worked last night: a quiet house and the curtains closed.", "How can we protect each other’s sleep?"], "Proverbs 3:24": ["Pray together for a minute before sleep, even one sentence each.", "What would make bedtime better for us?"], "Psalm 30:5": ["If tonight feels heavy, remind each other that morning comes.", "What hard season have we already come through together?"], "Psalm 91:1–2": ["Before bed, pray over your home and everyone in it.", "Where do you feel safest, and why?"]};
+V.forEach(v=>{v.h=HOME[v.r][0];v.q=HOME[v.r][1]});
 const QW={bS:'Ten seconds on the way out',aH:'After a hard {event}',aS:'For when it stays with you',
  b:['Lord, go before us. Keep us safe, keep us sharp, and let us bring help and hope. Bring us all home.',
   'God, steady my hands and clear my head. Let me see what needs to be seen and do what needs to be done.',
@@ -540,7 +549,8 @@ const QW={bS:'Ten seconds on the way out',aH:'After a hard {event}',aS:'For when
   'Father, I’m angry, tired and empty. You can handle all of it. Meet me here, and don’t let me go numb or go quiet.',
   'Lord, comfort the ones who grieve tonight because of this {event}. Bless everyone who stood in it with me. Let none of us carry it alone.',
   'God, where I keep asking “what if,” give me peace. Where I made a mistake, give me grace and a way to learn. Where nothing could be done, help me accept it.',
-  'Lord, I bring you what I saw, heard and smelled today. Wash it from my mind as I rest. Remind me that this {event} does not define me, and that you are near.']};
+  'Lord, I bring you what I saw, heard and smelled today. Wash it from my mind as I rest. Remind me that this {event} does not define me, and that you are near.',
+  'Lord, before I go home, help me set this {event} down. Don’t let it come between me and the people I love.']};
 const QF={bH:'When they head out',bS:'Ten seconds at the door',aH:'When they come home carrying it',aS:'For when the job comes home',
  b:['Lord, go with them. Keep them safe, keep them sharp, and bring them home to us.',
   'God, cover them with your protection from the moment they leave until they walk back in.',
@@ -569,14 +579,7 @@ const RW=[
  ['Warning lights aren’t weakness','A short fuse, going numb, drinking more, sleeping less. These are warning lights on the dash. Pay attention before the engine fails, and get it checked.','Which warning light is on for you right now?'],
  ['Forgiveness travels light','Grudges against a coworker, a supervisor or yourself are extra weight on an already heavy load. Grace makes the load lighter.','Who do you need to forgive, maybe even yourself?'],
  ['Remember why you said yes','At some point you decided to run toward trouble so others wouldn’t face it alone. That purpose still matters, even on the days it doesn’t feel like it.','What first called you to this work?']];
-const RF=[
- ['Your sacrifice counts too','Holidays apart, cancelled plans and nights of waiting are a real sacrifice. God sees it, even when no one else does.','Where do you need to be seen and thanked right now?'],
- ['You can’t carry it for them','You can love them, listen and pray. You can’t take away what they’ve seen. That part belongs to God.','What worry about them can you hand over today?'],
- ['Ask better questions','“How was your day?” is hard to answer after a rough one. Try “What do you need tonight?” or simply sit with them.','What does your loved one need from you this week?'],
- ['Take care of you','An empty cup can’t pour. Rest, friends and your own faith matter as much as theirs.','Who is supporting you right now?'],
- ['Know the warning signs','Pulling away, drinking more, not sleeping, talk of being a burden. If you see these, ask directly and reach out for help together.','Is there something you’ve noticed that needs a conversation?'],
- ['Make home a refuge','Home can be the place where the uniform comes off and the weight comes down.','What small thing would make home more restful this week?'],
- ['Guard your time together','Long hours and odd schedules strain any relationship. Protect time together, even when it’s short.','When is your next real time together?']];
+const RF=[["Strength isn’t silence", "Your loved one may come home quiet. Quiet isn’t always fine, and talking isn’t weakness. Make it safe to say hard things at home, and say your own.", "What have you been carrying that you haven’t said out loud?"], ["Rest is part of readiness", "Shift work disrupts sleep for the whole household. Protecting their rest, and your own, is a gift to both of you.", "What would help everyone at home rest better this week?"], ["You can’t fix everything", "Some days they come home from something no one could have changed. You don’t have to fix it. Being there is enough.", "Is there something you keep trying to fix that you need to hand to God?"], ["You need people too", "They have a crew. You need one too: friends, family, and other spouses who understand this life.", "Who could you reach out to this week?"], ["Small faithfulness counts", "A packed lunch, a “be safe” text, a quiet house while they sleep after a night shift. Small things carry a lot of love.", "What small thing can you do today?"], ["Home deserves the best of both of you", "It’s easy for both of you to give your best to work and bring home what’s left. Protect a little time that gets your best.", "When can the two of you have time this week that gets your best?"], ["Hope is a decision", "Some seasons of this life feel like they’ll never change. Hope is choosing the next right step, together.", "What is one next right step for your family?"], ["Notice the warning lights", "A short fuse, pulling away, drinking more, sleeping less, or talk of being a burden, in them or in you. These are signals, not failures. Talk early, and if you’re worried about anyone’s safety, ask directly and call or text 988 together.", "Is a warning light on at your house right now?"], ["Forgiveness travels light", "Missed holidays and short tempers pile up. Grace keeps them from turning into walls.", "Is there something you need to forgive, or ask forgiveness for?"], ["Remember why you said yes", "You said yes to a life with someone who runs toward trouble. Remember what you admire in them, and tell them.", "What do you admire about the one you love?"]];
 
 const TALK=[
 {t:'After a call involving a child',w:'Right after a child’s death or serious injury, back at quarters or before the {work} ends.',
@@ -677,6 +680,9 @@ function render(){
   const p=$('tPrayer');p.textContent=cur.prayer+' ';const a=document.createElement('span');a.className='amen';a.textContent='Amen.';p.append(a);
   $('today').textContent=off===0?'Today':'Back to today';
   $('save').textContent=saved.includes(cur.r)?'Saved ✓':'Save verse';
+  $('tHome').textContent=cur.h;$('tQ').textContent=cur.q;$('sfMsg').textContent='';
+  $('tSameP').textContent=R().fam?'Your loved one sees this same verse and question today in Stand Fast. Talk about it together:':'Your spouse or family sees this same verse and question today in Stand Fast. Talk about it together:';
+  $('shareFam').textContent=R().fam?'Send to my loved one':'Send to my spouse';
   gratRender();
 }
 const item=v=>`<li><q>${esc(vt(v))}</q><div class="meta"><span>${esc(v.r)}</span><button data-r="${esc(v.r)}">${saved.includes(v.r)?'Remove':'Save'}</button></div></li>`;
@@ -987,6 +993,11 @@ function openAbout(){
   <div class="row"><a class="btnlink grow" href="${FEEDBACK}">Send feedback or report a typo</a></div>
   <p class="note">Feedback opens a form on GitHub (free account needed).</p>`);
 }
+$('shareFam').onclick=async()=>{
+  const txt=`Today’s Stand Fast ${mode==='am'?'morning':'night'} verse:\n“${vt(cur)}” ${cur.r} (${ver.toUpperCase()})\n\nAt home today: ${cur.h}\n\nLet’s talk about it: ${cur.q}\n\nhttps://bgillingham29-beep.github.io/stand-fast/`;
+  try{if(navigator.share){await navigator.share({text:txt});return}throw 0}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(txt);$('sfMsg').textContent='Copied. Paste it into a text to them.'}catch(e){$('sfMsg').textContent='Sharing was blocked here. Press and hold the question to copy it.'}
+};
 $('fSet').onclick=openSettings;$('fAbout').onclick=openAbout;
 applyZoom();
 

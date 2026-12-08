@@ -15,6 +15,7 @@ A free daily devotional web app for those who serve and the people who love them
 - Private journal, a check-on list, memorial dates, and shareable verse pictures
 - Short series: Elijah and burnout, Psalm 23 for the valley, Back after an injury
 - Your own peer support and chaplain contacts alongside the national lines
+- "At home today" step and a "Same page" question that responders and their families share each day
 - Night gratitude prompt, text size, and a backup code to move to a new phone
 - Chaplain's corner for a weekly message
 - Saved verses (everything personal stays on each phone only)
