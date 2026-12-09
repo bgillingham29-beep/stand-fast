@@ -7,7 +7,7 @@ A free daily devotional web app for those who serve and the people who love them
 ## What's in it
 - Morning and night prayers with a Bible verse and a short reflection, rotating daily
 - "Praying as" selector that tailors the wording, picture and help lines to each group
-- King James Version or World English Bible
+- King James Version, Berean Standard Bible or World English Bible
 - Rotating prayers for before the call and after a hard call
 - A daily reflection with a question to sit with
 - "Talking to your people": talking points and sample remarks for leaders after hard calls, suicides, line-of-duty deaths, funerals, and for talking with children
@@ -29,7 +29,7 @@ A free daily devotional web app for those who serve and the people who love them
 - **Android:** open the link in Chrome, tap the ⋮ menu, then **Add to Home screen** or **Install app**.
 
 ## Notes
-Scripture from the King James Version and the World English Bible, both public domain. Prayers, reflections and talking points are original to this app. This app is not a substitute for professional help. In an emergency, call 911. For crisis support, call or text 988.
+Scripture from the King James Version, the Berean Standard Bible (public domain since April 30, 2023) and the World English Bible, all public domain. Prayers, reflections and talking points are original to this app. This app is not a substitute for professional help. In an emergency, call 911. For crisis support, call or text 988.
 
 ## Chaplain's corner
 To post a weekly message, open `chaplain.json` on GitHub, tap the pencil icon, fill in the four lines, and commit:
